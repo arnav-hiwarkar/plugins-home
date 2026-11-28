@@ -75,7 +75,7 @@ so; the change goes here with its date.
 
 These owner changes hold for run-1129 and end with it. Everything above still holds where these are silent.
 
-- **RULES 22.** Up to 2 planners and 7 coders at once: 4 on the Mac, 3 on archbox.
+- **RULES 22.** The orchestrator plus 3 coders at once. No standing planners.
 - **RULES 7, 21.** A unit lands when the merged tree passes these on every crate it touched:
   `cargo check -p <crate> --all-targets`, `cargo clippy -p <crate> --all-targets -- -D warnings`,
   `cargo fmt --all --check`, and `cargo nextest run -p <crate> <filter>` for the unit's named tests and the tests of

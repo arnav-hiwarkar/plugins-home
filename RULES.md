@@ -70,3 +70,19 @@ so; the change goes here with its date.
 26. Secrets: never read, print, copy or move signing keys or tokens. The catalogue key lives only on archbox
     (`~/.config/craft/catalogue.key`); only the owner's key signs the catalogue.
 27. Status lives in files, not in chat: `STATUS.md` here is updated when a branch lands or a decision is made.
+
+## 2026-11-29, run-1129 only
+
+These owner changes hold for run-1129 and end with it. Everything above still holds where these are silent.
+
+- **RULES 22.** Up to 2 planners and 7 coders at once: 4 on the Mac, 3 on archbox.
+- **RULES 7, 21.** A unit lands when the merged tree passes these on every crate it touched:
+  `cargo check -p <crate> --all-targets`, `cargo clippy -p <crate> --all-targets -- -D warnings`,
+  `cargo fmt --all --check`, and `cargo nextest run -p <crate> <filter>` for the unit's named tests and the tests of
+  the files it touched.
+- **Not this run.** Whole-workspace builds or tests, release builds, CI, benches, launching the windowed app, review
+  passes. In-app checks (RULES 21) go into STATUS as "proof owed".
+- **No long debugging.** If a targeted test still fails after two real attempts, the unit goes to `wip/<unit>` with
+  one line on the board, and the coder moves on.
+- **Approved.** D-SUITE §4 decisions 1 (DOC-CORE, D1e never written), 2 (API 3 is one break) and 7 (kit free of
+  craft-libs), as recommended. Every other §4 decision is out of scope for this run.

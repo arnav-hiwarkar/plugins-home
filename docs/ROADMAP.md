@@ -158,13 +158,15 @@ pub trait AppAdapter { fn caps(&self) -> BTreeSet<AppCap>; /* ... */ }
 **Exit:**
 - One kit revision in EffectCraft, the launcher, the 13 reference plugins and the `craft-ext new` template.
 - EffectCraft on kit head with no duplicated kit code.
-- The 13 plugins installed from the catalogue and rendered in the windowed app.
+- The 13 packaged plugins installed and rendered in the windowed app.
 - Plugin vs built-in bench recorded.
-- Catalogue re-signed.
+
+Catalogue re-signing and the live catalogue install check are deferred release work. Package installation and
+rendering can be proved with local packages while signing is deferred. See [the work queue](NEXT-WORK.md).
 
 | Unit | Repo | Size | What changes | Check |
 |---|---|---|---|---|
-| F0 catalogue | craft-plugins, kit | S | Re-sign before 2026-12-28 (STATUS) and push to **both** remotes (apps read GitHub; the local clone has only Forgejo). Fold `wip/catalogue-tool` (`catalogue verify/resign`) into `craft-ext` on `plugins`. Daily keyless `catalogue verify --min-days 25` job. One `catalogue build` that refuses non-kit manifests; replace or delist `film-looks` (old schema, WORKFLOWS W1-W2). | a clean client reads the new serial from the GitHub URL; the kit it test `new → build → catalogue → install` passes |
+| F0 catalogue | craft-plugins, kit | S | Fold keyless verification from `wip/catalogue-tool` into `craft-ext` on `plugins`. Add a daily `catalogue verify --min-days 25` job and a `catalogue build` that refuses non-kit manifests. Validate a replacement for `film-looks` or plan to delist it (WORKFLOWS W1-W2). Defer signing and publication of the changed index. | Local integration test covers scaffold, build, catalogue, and install. Reading a new serial and installing from the public catalogue remain release checks. |
 | F0b CI | kit, ec, launcher | S | Triggers on `plugins`, `wip/**`, `ci/**`; fix EffectCraft's broken `kit` job (`pluginkit.yml:174`); upstream full-suite workflows off for the forks; `xtask ci --affected` instead of commit-message parsing (WORKFLOWS W3, §5) | a push to `plugins` runs targeted jobs only |
 | F1 kit-green | kit | S | Fix the five lifecycle tests (test manifest lacks `"api": 2`). Merge `wip/store-import` after its check. | `cargo nextest run -p craft-plugin-host lifecycle` |
 | F2 pins | kit, ec, launcher | M | Every pin points at `plugins-craft-extensions` by `rev`, not at the OLD repos (`KIT_URL` in `cx/cli/src/pin.rs:6` today names the OLD repo).<br>`craft-ext new` writes a `rev` embedded at compile time (today `branch = "kit"`, `cx/cli/src/new.rs:20`).<br>`craft-ext pin --check` becomes the only checker and covers `ec/plugins/*`. Delete `ec/xtask/src/kit_rev.rs` (it accepts mixed revisions, `:61-66`) and `plugins/relock-checks.py`. | `craft-ext pin --check ec launcher` fails on any mismatch |
@@ -172,7 +174,7 @@ pub trait AppAdapter { fn caps(&self) -> BTreeSet<AppCap>; /* ... */ }
 | F4 reference plugins | ec | M | The 13 plugins move from craft-libs `9b93c99` to the kit SDK at the pinned revision; wasm fixtures rebuilt; goldens rerun. Fix `plugins/README.md` duplicates. | each plugin's own tests, `xtask plugin check` |
 | F5 correct | ec (`wip/correct`) | M | Export hooks on every path, autosave identity, no phantom undo, GPU decline memory (finish the WIP commit). | tests named on the branch |
 | F6 one toolchain | kit, ec | M | `craft-ext` gains `render`, `dev`, `bench`, and fixtures with time, scale, masks, aux and per-layer images (D-ARCH toolchain units). `cargo xtask plugin` becomes a thin call into the kit CLI library, or goes away. Author guides move from `ec/docs/plugin-*.md` to the kit. | `craft-ext check` on all 13 |
-| F7 prove | ec | M | Install the 13 from the catalogue, render each in the windowed app, plugin vs built-in bench, record in STATUS. | RULES 21 |
+| F7 prove | ec | M | Install the 13 from packages, render each in the windowed app, benchmark against built-ins, and record in STATUS. | RULES 21 |
 | F8 scripting decision | owner | - | Keep EffectCraft's JavaScript/ScriptUI engine (`ec/crates/script`) as an app feature until Phase 1 closes. Upstream's scripts are today the only typed, undoable document automation (~93% of AE scripting, `docs/scripting-parity.md:11` upstream). Removing it first would break RULES 2. Revisit after the rig-assistant proof. | owner note in RULES |
 | F9 upstream watch | ec | S | Upstream PRs storytold/effectcraft #4225 and #3138 add a `craft-plugin-host` whose crate names collide with ours. Decide the response (rename ours or treat theirs as purge targets on merge) before the next `main` → `plugins` merge. | merge of `main` compiles |
 
@@ -302,12 +304,12 @@ depth as a named output (needs O1).
 
 This track starts when Phase 1 has landed: wire split, DOC-CORE, adapter kit and conformance suite. It runs beside
 Phases 2-5 as a third lane. Each app is one unit: the adoption workflow in [WORKFLOWS.md](WORKFLOWS.md) §3, the
-conformance suite green, one proof plugin, a windowed check. An app starts only when every profile it needs exists,
-because its old system is not purged before then (RULES 2).
+conformance suite green, a proof plugin, and a windowed check. An app with an existing plugin system retains it
+until every capability it replaces has a proof (RULES 2). FilmCraft can add profiles in stages.
 
 | Order | App | Needs first (kit) | Purge | Proof | Gate |
 |---|---|---|---|---|---|
-| A1 | FilmCraft | Phase 1; transition role (T1); audio-rt for its audio effects (S-AUDIO, may follow) | none | EffectCraft's wipe and glow binaries, unmodified | after Phase 1 |
+| A1 | FilmCraft | Phase 1 for raster; T1 and T1e for transitions; S-AUDIO for real-time audio | none | Unchanged EffectCraft glow first, then the wipe when T1 and T1e land | after Phase 1 for raster |
 | A2 | DesignCraft | Phase 1; text profile layout reads; io | none | preflight hook, data merge | after A1 |
 | A3 | LightCraft | raster develop-stage (D-SUITE §2.10); io + `AfterExport` | none | film-look stage, keyword exporter | after A1 |
 | A4 | MaterialCraft | node profile (S-NODE) | 55-line stub | noise and blend nodes | after S-NODE |
@@ -711,7 +713,7 @@ head.
 | plugin-wgpu | Map lowering, preflight, uniform arena, compute passes, kept storage, float textures |
 | plugin-helper | native lanes (K3), Windows transport and sandbox (N-NATW) |
 | plugin-ui | reply rule, localisation, new widgets, `Widget::Code`, keyboard and accessibility |
-| ext-store / ext-market / ext-manager | needs-vs-caps shown before install; catalogue refresh at start and every 6 h; second trusted key; Phase 6 network domains in the signed index |
+| ext-store / ext-market / ext-manager | needs-vs-caps shown before install; catalogue refresh at start and every 6 h; Phase 6 network domains in the signed index. Second trusted key deferred. |
 | **plugin-adapter (new)** | adapter kit and conformance suite (D-SUITE §2.5): command bridge, access table, undo group, data bag, schema table, panel and tool slots, hook points, theme/locale/dialog/menu bridge traits |
 | **runtime backends** | `Backend` trait; `wasmi` for web builds with a parity suite (S-WASMI); `foreign` native-format backend in the helper (S-FOREIGN) |
 | **profiles** | wire and host split into core + profiles (S-WIRE, S-HOST); DOC-CORE (S-DOC); audio-rt with a fixed-layout hot-path ABI (S-AUDIO); node, brush, vector, widget, function profiles as their first app needs them |
@@ -735,8 +737,8 @@ head.
 
 ### Launcher and catalogue
 - Launcher: pin by revision; store API; needs-vs-caps display.
-- Catalogue: re-sign in Phase 0 and every 21 days; daily keyless verify job; pull-request checks; capability and
-  profile needs in the index from API 3; network domains if Phase 6.
+- Catalogue: daily keyless verification, pull-request checks, capability and profile needs in the index from
+  API 3, and network domains if Phase 6 lands. Signing and key work are deferred.
 
 ### The ten other apps
 Each gets the three patches (plugin command row, data bag, open panel and tool slots), an adapter on the adapter
@@ -766,7 +768,7 @@ kit, its profiles, and the purge listed in D-SUITE §3 (§7a here).
 7. Phase 6: network with declared domains, the background render service, paid plugins.
 8. D-SUITE §4, in its order: DOC-CORE replaces the comp-shaped protocol before EffectCraft answers it; the wire split
    rides API 3; the native-format exception to RULES 1; the `wasmi` web backend; VectorCraft `.jsx`; AniCraft frame
-   scripts; the kit stays free of craft-libs dependencies; FilmCraft as the second adopter.
+   scripts; the kit stays free of craft-libs dependencies. The owner selected FilmCraft as the next adopter.
 
 ## 14. How the work runs
 

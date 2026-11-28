@@ -509,7 +509,7 @@ tool slots), proven by the conformance suite and one proof plugin. "Profiles" li
 | Order | App | Profiles | App changes beyond the three patches | Purge | Proof plugin | Adapter est. |
 |---|---|---|---|---|---|---|
 | 1 | EffectCraft | core, raster, motion, transition, audio-rt (offline), vector (shapes), text, io, infer | ROADMAP Phases 0-5 | done (scripts kept, F8) | the 13 + ROADMAP proofs | 4.6k today → shrink with the adapter kit |
-| 2 | **FilmCraft** | core, raster, transition, audio-rt, io, DOC-CORE `timeline` | `EffectDef` registry from `&'static` to dynamic (`project/src/effect.rs:886`); `Tool::Plugin`; `export::Format::Plugin`; `Project.plugin_data` | none | **the same wipe and glow binaries as EffectCraft**, unmodified (proves R4) | 2.5-3k |
+| 2 | **FilmCraft** | core, raster, transition, audio-rt, io, DOC-CORE `timeline` | `EffectDef` registry from `&'static` to dynamic (`project/src/effect.rs:886`); `Tool::Plugin`; `export::Format::Plugin`; `Project.plugin_data` | none | Unchanged EffectCraft glow first, then the unchanged wipe when T1 and T1e land. See [the work queue](../../NEXT-WORK.md#filmcraft-is-the-next-adopter). | 2.5-3k |
 | 3 | DesignCraft | core, raster (rasterised effects), text, io, DOC-CORE `layout` | `Effects.plugins` list + outset + PDF/X raster rule (`item/effects.rs:103`); `Document.ext`; dynamic `DOCK_TABS` | none | preflight hook, data merge from CSV | 2-2.5k |
 | 4 | LightCraft | core, raster (develop stage), io, DOC-CORE `catalogue` | `DevelopSettings.plugin_steps` at a named stage + GPU hybrid fallback; `Photo` data; exporter registration; `AfterExport` | none | film-look stage, keyword exporter | ~2k |
 | 5 | MaterialCraft | core, node, io, DOC-CORE `graph` | dynamic `NodeDefinition` registry (`cook` as trait object, `crates/nodes/src/catalog.rs:5`) | 55-line stub | noise node, blend node | ~2k |
@@ -545,7 +545,8 @@ Why this order:
 7. **Kit stays free of craft-libs dependencies** (R1), with adapter-side bridges. Recommended yes. The alternative
    (a craft-libs fork branch with a shared `craft-command` crate) would unify eleven `CommandSpec` copies, but means
    carrying a craft-libs fork for every app.
-8. **Second adopter**: FilmCraft (recommended) vs a purge-first app.
+
+The owner selected FilmCraft as the next adopter.
 
 ## 5. Units (sizes: S < 1 day, M 1-3 days, L longer)
 

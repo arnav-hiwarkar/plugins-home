@@ -1,6 +1,7 @@
-# Status (2026-11-28, everything stopped by the owner)
+# Status (2026-11-28)
 
-Nothing is running. Next work starts in a new thread from this file.
+Implementation is paused. [The work queue](docs/NEXT-WORK.md) records the unfinished reviews and the next
+adoption. FilmCraft follows the EffectCraft foundation work.
 
 ## What the system does today (on `plugins`, used by EffectCraft)
 
@@ -48,22 +49,22 @@ Known break on kit `plugins`: five lifecycle tests fail (a test manifest lacks `
 
 The full ordered plan, with units, designs and the phase each of the 100 plugins becomes buildable in, is
 [docs/ROADMAP.md](docs/ROADMAP.md). Steps 1-5 below are its Phase 0. Cross-app design: [D-SUITE](docs/reference/designs/D-SUITE.md);
-workflow fixes, with the urgent ones first: [docs/WORKFLOWS.md](docs/WORKFLOWS.md) §0 (catalogue expiry W1 is the
-only item with a date).
+workflow fixes, with the urgent ones first: [docs/WORKFLOWS.md](docs/WORKFLOWS.md) §0. The catalogue expiry is
+tracked below. Signing is deferred.
 
-1. Purge what is left in EffectCraft: old scripts (owner decision F8 in the roadmap: keep until Phase 1 closes)
-   and duplicate xtask tooling. Upstream's wasm loader, Plug-in Library and helper-host are already gone on
-   `plugins` (`267b56c92`).
+1. Remove duplicate EffectCraft tooling as the kit takes over. Upstream's Wasm loader, Plug-in Library, and
+   helper-host are already gone on `plugins` (`267b56c92`). Review the remaining scripting paths under F8.
 2. EffectCraft onto the current kit on one branch, feature by feature, each usable when it lands.
 3. Merge the finished `wip/` kit branches as part of step 2.
 4. Reference plugins onto the kit SDK (they still build against craft-libs-plugin-beta `9b93c99`).
-5. Prove it in the app: install and render the 13 plugins, plugin vs built-in bench, windowed check.
+5. Install and render the 13 packaged plugins in the app and run the plugin versus built-in benchmark. Track
+   live catalogue installation as an open release check while signing is deferred.
 6. The gaps in [docs/AE-PLUGINS.md](docs/AE-PLUGINS.md) and fixes in [docs/BUGS.md](docs/BUGS.md), ranked.
 7. Plugin UI on the new UI framework (design not done).
-8. Other apps: purge and adopt the kit, one app at a time.
+8. Adopt the kit in FilmCraft next. Bring the other apps onto the kit one at a time, with a replacement proof
+   before each purge.
 
 ## Catalogue
 
-`craft-plugins` serial 3, expires 2026-12-28 05:34 UTC. Re-sign on archbox with
-`craft-ext catalogue resign --repo . --key ~/.config/craft/catalogue.key --offline` (tool on
-`plugins-craft-extensions` branch `wip/catalogue-tool`), then commit and push to both remotes.
+`craft-plugins` serial 3 expires on 2026-12-28 at 05:34:59 UTC. The owner deferred re-signing and signing-key
+work. Keyless validation and package checks remain open. See [W1 and W2](docs/WORKFLOWS.md#0-what-is-broken-right-now-ordered-by-risk).

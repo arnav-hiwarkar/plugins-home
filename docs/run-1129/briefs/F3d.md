@@ -1,0 +1,7 @@
+# F3d: EffectCraft GPU plugins on craft-plugin-wgpu
+GOAL   EffectCraft runs plugin GPU passes through the kit's `craft-plugin-wgpu`, and its own GPU executor copy is deleted.
+LANE   Render, Mac, Opus 5.5 class. REPO ec. Branch `run/F3d` from `origin/plugins` after F3a lands; worktree `wt/F3d`; target `wt/.target/render-ec`. Commit in steps, each passing the gate.
+READ   effectcraft-completion §7 row 8, §3 (GPU deletion rows), §1.5 risk 1; D-ARCH §2.4 (`Recorder`, `GpuProgram::from_layout`); kit `crates/plugin-wgpu/src/` by range; `origin/wip/correct` commit e199851c2 (decline memory) with `git show`.
+STEPS  1. `PluginGpu` in `GpuContext` (`gpu/src/context.rs`), a `Recorder` impl for `Enc`, `GpuProgram::from_layout`. 2. Rehost `gpu/src/tests/plugin.rs` and `crates/plugin/tests/it/gpu.rs` onto the kit executor and make them pass. 3. Only then delete `gpu/src/plugin_draw.rs`, `guard.rs`, `fx_plugin.rs`, `shaders/plugin*.wgsl` and the mirror types in `effects/src/dynamic.rs`. 4. Port e199851c2's decline memory onto `Ran::Declined` (keep it in `dynamic::Registered`). 5. Report `Layout` errors (EA-7).
+OWNS   `crates/gpu/**`, `crates/effects/src/dynamic.rs`, `crates/plugin/src/effects.rs` (handed over after F3a). NOT `crates/plugin/src/{lib,manage,panels}.rs` (Spine), `plugins/**` mid-F4 unless told.
+DONE   rehosted tests pass; new `an_instance_the_gpu_declined_renders_on_the_cpu_until_its_params_change`, `a_failing_layout_is_the_effects_error_and_in_its_log`; gate on `effectcraft-gpu`, `effectcraft-effects`, `effectcraft-plugin`.

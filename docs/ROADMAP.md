@@ -201,9 +201,12 @@ written in the kit; the work is in the app.
 | **N-CAT** catalogue | S + S | §8.2 | `DocRead::Catalogue` of effects, commands and presets. | Command palette reference plugin (FX Console / KBar class) |
 | **N-FILEP** file param | S + S | §8.3 | `ParamKind::File`, saved as path + digest, relinked on open, readable at render through `Read::File`. | LUT-file and chart-from-CSV reference plugins |
 
-Order: C1/C1e → P1/P1e + S-WIRE + S-HOST (API 3, Reads, AppCap) → S-DOC → S-ADAPT → S-CONF → S-DOCe + S-ECADAPT →
-M1e → I1/I1e → B1e → H1e → N-DOC2 → N-CAT → N-FILEP. D-AE's D1e is replaced by S-DOCe: the comp-shaped protocol is
-replaced before any app answers it (D-SUITE §2.4, owner decision 1).
+Order (revised 2026-11-29; the one order is D-SUITE §5): Phase 1 starts only after F7 has all 13 plugins proven in
+the app on API 2. C1/C1e → M1e → S-SPIKE → P1/P1e + S-WIRE + S-HOST (API 3, Reads, AppCap, request-and-answer host
+calls, profile-free core types; ends by re-running F7) → S-ADAPT → S-CONF → S-ECADAPT → S-DOC → S-DOCe → I1/I1e →
+B1e → H1e → N-DOC2 → N-CAT → N-FILEP. M1e moves before API 3 because it uses landed M1 and survives S-WIRE as a type
+move. D-AE's D1e is never written: S-DOCe replaces it (D-SUITE §2.4, owner decision 1). The EffectCraft Phase 0 units
+are [effectcraft-completion §7](reference/studies/effectcraft-completion.md#7-proposed-sequence) units 1 to 13.
 Lanes: kit merges (C1, P1, I1, B1, H1, N-* kit halves) and EffectCraft halves. `effects.rs` is touched by C1e, P1e,
 M1e and N-FILEP; run at most two of those at once.
 

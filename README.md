@@ -9,7 +9,7 @@ the workspace that holds their clones (ignored by git).
 | [RULES.md](RULES.md) | The rules every person and agent follows. Read first. |
 | [REPOS.md](REPOS.md) | Every repository: new ones, old superseded ones, branches, remotes. |
 | [STATUS.md](STATUS.md) | What is built, what state each branch is in, what is next. |
-| [docs/NEXT-WORK.md](docs/NEXT-WORK.md) | Open reviews, FilmCraft adoption, EffectCraft completion, and deferred signing work. |
+| [docs/NEXT-WORK.md](docs/NEXT-WORK.md) | The implementation queue: EffectCraft Phase 0, FilmCraft stages, owner decisions, open questions. |
 | [docs/AE-PLUGINS.md](docs/AE-PLUGINS.md) | 100 major After Effects plugins: what they need, can we build them, what is missing. |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | The ordered plan, phase by phase, to make all 100 buildable and to bring every Craft app onto the kit. |
 | [docs/WORKFLOWS.md](docs/WORKFLOWS.md) | How work is built, checked, landed, released and run; what is broken in those workflows now. |
@@ -17,7 +17,7 @@ the workspace that holds their clones (ignored by git).
 | [docs/BUGS.md](docs/BUGS.md) | Every known bug and issue, with status. |
 | [LESSONS.md](LESSONS.md) | What went wrong before and what prevents it now. |
 | [HISTORY.md](HISTORY.md) | How we got here, in order. |
-| [docs/reference/](docs/reference/) | Accepted designs (UI, performance, kit/app boundary, After Effects parity) and the four system studies. |
+| [docs/reference/](docs/reference/) | Accepted designs (UI, performance, kit/app boundary, After Effects parity), the four system studies and the 2026-11-29 app studies (apps-web, apps-native, filmcraft, effectcraft-completion). |
 
 ## Workspace layout (same on the Mac and archbox: `~/Projects/plugins`)
 

@@ -1,72 +1,91 @@
 # Plugin system work queue
 
-The roadmap through `aad9ac5` is committed. The follow-up research pass was interrupted before its reviews were
-written. The four reviews below are open. [STATUS](../STATUS.md) tracks implementation and branches.
+Updated 2026-11-29. The four reviews this queue asked for are written, and their decisions are folded into
+[D-SUITE §2.11](reference/designs/D-SUITE.md#211-decisions-forced-by-the-2026-11-29-survey). Implementation is
+still paused. [STATUS](../STATUS.md) tracks branches.
 
-## Four open reviews
+| Review | Study | What it decided |
+|---|---|---|
+| Existing app plugin systems | [apps-web](reference/studies/apps-web.md), [apps-native](reference/studies/apps-native.md) | What each old system can do, its good parts (adopt, adapt or reject), purge lists and the proof each purge needs |
+| Shared kit design | [D-SUITE](reference/designs/D-SUITE.md) §2.11, §3, §4, §5 | K1 to K13: order, request-and-answer host calls, web backend, widget shape, DOC-CORE fixes, adapter-kit patterns |
+| FilmCraft adoption | [filmcraft](reference/studies/filmcraft.md) | Registry, render seam, format v20, stages S0 to S14 with proofs |
+| EffectCraft completion | [effectcraft-completion](reference/studies/effectcraft-completion.md) | Branch verdicts, deletion targets, gaps, a 19-unit sequence |
 
-| Review | Work to record |
-|---|---|
-| Existing app plugin systems | Review PhotoCraft, AniCraft, SoundCraft, VectorCraft, FigCraft, and upstream EffectCraft. Identify useful behavior, the host path that provides it, and the replacement proof. Check the remaining apps against the capability table in [D-SUITE](reference/designs/D-SUITE.md), including apps with extension points and no shipped plugin host. |
-| Shared kit design | Turn the survey into decisions for the SDK, host, and adapter. Resolve which capabilities belong in the core or an opt-in profile, which data belongs in the app, and which code an adapter can reuse. Update D-SUITE and its owner decisions with source references and checks. |
-| FilmCraft adoption | Trace clip effects, transitions, project edits, preview, and export through real callers. Write the adapter design and list the host changes, format behavior, and proofs for each stage. |
-| EffectCraft completion | Compare upstream, the `plugins` branch, its kit pin, and the `wip/` branches. Identify the reusable parts, remaining gaps, and deletion targets. Attach each finding to an existing roadmap unit or bug, or add one with an in-app acceptance check. |
+Signing and catalogue-key work stays deferred by the owner. The live catalogue install check stays open.
 
-## What the app survey must preserve
+## 1. EffectCraft first: Phase 0 on API 2
 
-Use the existing [capability inventory](reference/designs/D-SUITE.md#f1-every-app-and-its-plugin-surface) as the
-starting point. For each capability, record the app and revision, the code path, the kit contract, the adapter
-work, and the proof that must pass before deleting the old implementation.
+Follow [effectcraft-completion §7](reference/studies/effectcraft-completion.md#7-proposed-sequence). Each unit lands
+only when the merged tree compiles and its named checks pass.
 
-| App | Behavior to trace |
-|---|---|
-| EffectCraft | Render and document automation, undo grouping, ScriptUI, panels, tools, and hooks. Compare against the fork and the current kit. |
-| FilmCraft | Clip effects, transitions, timeline edits, audio, and export. Identify the app contracts that plugins need. |
-| PhotoCraft | Web filters, selection and layer targeting, and live and destructive filter paths. |
-| SoundCraft | Real-time audio, transport, latency, session state, and CLAP, VST3, and AU support. |
-| AniCraft | Custom eases, frame scripts referenced by saved documents, instance filters, and export. |
-| FigCraft | Web plugins, collaborative edits, live canvas widgets, and per-node data. |
-| VectorCraft | Web workers, geometry effects, document extensions, importers, exporters, and `.jsx` automation. |
-| DesignCraft | Layout reads, preflight, document commands, and print and PDF output. |
-| LightCraft | Develop pipeline stages, photo metadata, and export. |
-| MaterialCraft | Graph node registration, evaluation, and saved graph data. |
-| TextureCraft | Texture channels, mesh maps, brush input, and layer effects. |
+| # | Unit | Repo | Ends in |
+|---|---|---|---|
+| 1 | F1: merge kit `wip/store-import` (clean); add `"api": 2` to `probe_bundle`; port the four `manage.rs` store tests | kit | `cargo nextest run -p craft-plugin-host lifecycle` green |
+| 2 | F2: `KIT_URL` to `plugins-craft-extensions`; the old beta URL fails the pin check | kit | `the_old_beta_url_fails` |
+| 3 | F5a: land `wip/correct`'s four finished commits (a45e7197c, 36d63e68b, 932c451cd, 078a74d56), not its WIP e199851c2 | ec | in app: autosave recovery names the missing plugin |
+| 4 | E0: merge `upstream/main` 3137db1ed (4 conflicts); keep upstream's `helper-host/src/video/` | ec | targeted render and engine checks |
+| 5 | F3a: pin all kit crates at the F1/F2 rev on the new URL, with `Cargo.lock`; drop `wip/integrate` | ec | `craft-ext pin --check effectcraft`; Lumen Glow renders |
+| 6-9 | F3b lifecycle, F3c forward, F3d GPU (redo the GPU-decline memory here), F3e UI wiring | ec | the tests in the sequence; about 3,000 lines deleted |
+| 10-12 | F4 13 reference plugins onto the kit SDK with `"api": 2`; F6 one toolchain; F5b small fixes | kit + ec | `craft-ext check` on all 13 |
+| 13 | F7: package, install and render all 13 in the windowed app; plugin versus built-in benchmark | ec | RULES 21; bench table in STATUS |
 
-Keep loading, lifecycle, packaging, consent, capability checks, and author tooling in the kit. Design the SDK
-around app-neutral contracts and profiles, with app schemas and engine bindings in adapters. Evaluate API 3,
-DOC-CORE, capability negotiation, web execution, and real-time audio against the survey findings. Record the
-owner decisions on scripting, saved plugin references, and third-party audio formats before removing those paths.
-Use the [app adoption workflow](WORKFLOWS.md#3-the-app-adoption-workflow-d-suite-3) for each replacement.
+Then follow [D-SUITE §5](reference/designs/D-SUITE.md#5-units-sizes-s--1-day-m-1-3-days-l-longer), the one order: C1/C1e,
+M1e, S-SPIKE, the API 3 bundle (ending with F7 re-run in the app), S-ADAPT, S-CONF, S-ECADAPT, S-DOC, S-DOCe, I1. Do
+not write D1e. The study's §7 lists units 16 to 19 in a different order; D-SUITE §5 wins.
 
-## FilmCraft is the next adopter
+Kit `wip/` verdicts and merge order ([effectcraft-completion §2](reference/studies/effectcraft-completion.md#2-the-wip-branches)):
+1. `store-import` with the T-1 fix (F1).
+2. `ae-cx` as it is, with C1e in EffectCraft.
+3. `ae-choices`, finished, inside the API 3 bundle.
+4. `ae-invoke`, reshaped onto node refs, after S-DOC (I1).
+5. `map`, cherry-picked in Phase 2. Its WIP commit declares a test module with no file.
+6. `native` in Phase 2, after review and the D-PERF bench, or dropped.
+7. `caps2` and `ui-widgets`, finished in Phase 3 with their EffectCraft halves.
+8. `catalogue-tool`: only the keyless `verify` half of 68091d8, into `cx/crates/cli`.
 
-The design review can start before the adapter. Start the adapter when the shared contracts and EffectCraft
-conformance are ready.
-Use FilmCraft's command dispatcher and undo, a stable plugin instance ID and project data, and the app's panel
-and tool registration. Trace the static `EffectDef` registry into effect selection, persistence, preview, and
-export before choosing how to add plugin definitions. Specify load, save, and recovery when a plugin is absent.
+## 2. FilmCraft next
 
-Use an unchanged EffectCraft glow binary to prove the raster profile across apps. Add the unchanged wipe when
-the shared transition role and EffectCraft reference wipe land. The roadmap puts that role in Phase 3. Verify
-both proofs through real editing, save and reopen, and export. Scope timeline document commands, audio, and
-plugin import and export by profile. Real-time audio can follow the raster proof.
+Follow [filmcraft §7](reference/studies/filmcraft.md#7-stages-with-proofs) and
+[D-SUITE §3.1](reference/designs/D-SUITE.md#31-filmcraft-adoption-design-summary). One FilmCraft lane at most, and
+only while EffectCraft runs two or fewer (RULES 22).
+- **Now:** S0 fork (needs the craft-libs fork decision); S1 plugin def registry; S2 render seam with a fake effect;
+  S3 format v20 (choices as indices behind a version field until API 3's `Choice`).
+- **After EffectCraft F3a and F4:** S4 glow on a clip; S5 missing plugin; S6 cache keys; S9 GPU. Today's glow has no
+  `"api"` field and builds on the old SDK, so it cannot load on kit head before F4. Owner approval is needed to run
+  these on API 2 before S-WIRE.
+- **After S-ADAPT:** S7 commands and access, S8 manager, panels and bridges, so EffectCraft's manager is not copied.
+- **Before S10:** an `Arc<AtomicBool>` view of FilmCraft's thread-local cancel flag; conformance cases or refusals for
+  NaN auto points, decimated preview scale and adjustment layers without `FxEnv`; the per-run memory total (K9).
+- **Raster proof S10:** the glow digest EffectCraft ships at the shared pin, applied, keyed, saved, reopened, played
+  and exported.
+- **Later:** S11 transitions (T1, T1e), S12 audio (S-AUDIO), S13 document edits (S-DOC), S14 exporters (X1).
 
-## Finish EffectCraft
+## 3. Before S-HOST
 
-Use [Phase 0](ROADMAP.md#2-phase-0-foundation-no-new-capability-everything-after-depends-on-it) for the pin and
-foundation work. Review `wip/integrate` and `wip/correct` before starting fresh. Bring across lifecycle, panel
-forwarding, GPU execution, load validation, cancellation, and the store API from the kit. Finish export hook
-coverage, autosave identity, undo, and GPU decline handling. Port the 13 reference plugins and use one author
-toolchain. Prove package install, app rendering, and plugin versus built-in performance. The live catalogue
-install proof stays open while signing is deferred.
+Run the S-SPIKE prototype (D-SUITE K3, K4). It settles two facts by running them:
+- `craft-ext build` always emits SIMD, and the apps' wasmi 2.0 has no SIMD feature enabled. Does a SIMD plugin load in
+  wasmi? The answer decides one module per plugin or two.
+- The kit places large host-call replies by calling back into the guest. Does that work through a parked wasmi
+  guest? The answer decides whether API 3 changes reply placement.
 
-Use [the After Effects capability map](AE-PLUGINS.md), [the roadmap](ROADMAP.md), and [the bug register](BUGS.md)
-for the remaining work. Check document edits, time and layer reads, masks, and render dependencies first. Then
-work through performance, effect and transition roles, audio, import and export, UI, named outputs, GPU state,
-text and geometry, simulation, and inference. Tie each capability to a proof plugin and an app workflow.
+S-HOST also gives hooks their own instance, so a save never waits behind a command parked on a form (K3).
 
-## Catalogue signing is deferred
+## 4. Owner decisions waiting
 
-The owner deferred re-signing and signing-key work. Continue keyless catalogue validation and package checks
-independently. The current serial and expiry are in [STATUS](../STATUS.md#catalogue). The live catalogue release
-check in [F0](ROADMAP.md#2-phase-0-foundation-no-new-capability-everything-after-depends-on-it) remains open.
+From [D-SUITE §4](reference/designs/D-SUITE.md#4-owner-decisions-in-the-order-they-block-work):
+- 3, native audio formats behind the helper;
+- 5, VectorCraft `.jsx` and its `runtime: "js"` plugin filters;
+- 8, the EffectCraft scripting split and the scripts' TCP socket;
+- 9, FilmCraft's craft-libs fork branch, choices by index until API 3, a separate export target for plugin exporters,
+  and S4 to S6 on API 2 before S-WIRE;
+- 10, FigCraft's team directory.
+
+## 5. Open questions the studies could not settle by reading
+
+- Whether `wip/correct`'s finished commits compile on `plugins` (nothing was built).
+- Whether the kit's store migration keeps suite consent (two EffectCraft consent tests have no kit twin).
+- Whether one plugin can take concurrent renders from FilmCraft's frame workers and an export at once. The kit pools
+  render instances with no cap on live instances, each up to 3 GiB, so it can, but memory is unbounded until K9.
+- Whether `plugin-ui` compiles against FilmCraft's egui revision `f5025284`.
+- Whether SoundCraft's session bundle keeps entries it does not know.
+- Whether the kit gate caps total request bytes per run.

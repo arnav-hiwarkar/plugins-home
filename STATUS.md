@@ -1,7 +1,8 @@
-# Status (2026-11-28)
+# Status (2026-11-29)
 
-Implementation is paused. [The work queue](docs/NEXT-WORK.md) records the unfinished reviews and the next
-adoption. FilmCraft follows the EffectCraft foundation work.
+Implementation is paused. The four reviews are written ([studies](docs/reference/studies/)) and their decisions are in
+[D-SUITE §2.11](docs/reference/designs/D-SUITE.md#211-decisions-forced-by-the-2026-11-29-survey). [The work queue](docs/NEXT-WORK.md)
+is now the implementation order: EffectCraft Phase 0 on API 2, with FilmCraft's host-side stages in parallel.
 
 ## What the system does today (on `plugins`, used by EffectCraft)
 
@@ -22,10 +23,13 @@ Rust). Upstream's own plugin system: about 2,600 lines.
 ## Landed in the kit on 2026-11-28 but not yet used by EffectCraft
 
 Atomic CPU render and per-row cancel; SDK API version report; load-time validation; store compatibility and
-serial floor; lifecycle (`plugin-host/src/lifecycle`); panel forwarding (`forward.rs`); typed `GpuProgram`;
-`craft-plugin-wgpu` crate; translation of all plugin text; reply rule and row keys; author panel test kit; SIMD
-builds; `craft-ext pin`; load-robust tests; typed document API (`craft_plugin::doc`); full masks and coverage.
-EffectCraft is pinned to kit `df49f49`, from before most of these.
+serial floor; typed `GpuProgram`; `craft-plugin-wgpu` crate; author panel test kit; SIMD builds; `craft-ext pin`;
+load-robust tests; typed document API (`craft_plugin::doc`); full masks and coverage. EffectCraft is pinned to kit
+`df49f49`, 48 commits behind `plugins`.
+
+Lifecycle (`plugin-host/src/lifecycle`), panel forwarding, translation of plugin text, the reply rule and row keys
+are already inside df49f49. What is missing for those is EffectCraft's wiring, not the pin
+([effectcraft-completion §1.3](docs/reference/studies/effectcraft-completion.md#13-kit-features-after-df49f49-that-effectcraft-does-not-use)).
 
 ## Work in progress (`wip/` branches)
 

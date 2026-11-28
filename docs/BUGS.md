@@ -21,11 +21,11 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | RT-1 | S2 | A failed or cancelled in-place pointwise render left a half-applied frame (`plugin.rs` InPlace branch) | FIXED: `plugin.rs:446-466` renders into a pooled `output` and swaps only after commit (K1 34e8918) |
 | RT-2 | S4 | Host kernels other than Flow ran a full pass after cancel; fused path had no cancel | FIXED: `kernels/mod.rs:204` `each_row` takes `Stop` (K1 59ed87c) |
 | RT-3 | S3 | Native helper start blocks on the spawner thread's reply with no deadline (`plugin-helper/src/launch.rs:24` `answer.recv()`) | OPEN; WIP:native 66e8575 waits only until the call deadline |
-| RT-4 | S3 | Each band and each guest pass gets a fresh `limits.work`, so one render can run bands x passes x 60 s (`plugin.rs:733` `budget`) | OPEN (D-PERF F8; K1 fixed only the helper phases) |
+| RT-4 | S3 | Each band and each guest pass gets a fresh `limits.work`, so one render can run bands x passes x 60 s (`plugin.rs:733` `budget`) | FIXED (61393ca, landed 2ad7123; merge fix 9acc21c): one deadline per `render` or `run_passes` |
 | RT-5 | S3 | A host callback already running when cancel arrives is not interrupted; slow host work (stalled disk read) is not covered by time limits | OPEN (K1 follow-up, issues.md) |
 | RT-6 | S1 | Native plugins: a failed native effect leaves pixels it wrote; no CPU/memory/thread/disk budget on the helper; plugin may keep working after a call returns | OPEN (runtime study 3, issues.md) |
 | RT-7 | S1 | macOS parent-death is a 250 ms in-process poll in the helper (`plugin-helper/src/native.rs:83` `PARENT_POLL`); helper code runs on after an abrupt app kill | OPEN |
-| RT-8 | S4 | Wasm guest may grow to 3 GiB (`runtime/wasm.rs:23`), pool keeps `threads` guests per plugin with their biggest buffer; no total cap across plugins | OPEN (D-PERF F9, NEXT 3.4) |
+| RT-8 | S4 | Wasm guest may grow to 3 GiB (`runtime/wasm.rs:23`), pool keeps `threads` guests per plugin with their biggest buffer; no total cap across plugins | FIXED (f0effa3, landed 2ad7123): all wasm guests share 4 GiB, pooled ones kept only while the total is at most 2 GiB; native helper memory is not counted |
 | RT-9 | S4 | Native helper ~10x slower than wasm (Retro CRT 198.6 vs 19.2 ms, 234 MB/frame over small sockets, serial bands) | OPEN; WIP:native (lanes, sealed shared memory, budgets; 14 commits, not reviewed) |
 | RT-10 | S1 | native batch: Linux shared memory had no fixed extent (resize faults the app) | WIP:native 13b205d (sealed memfd, sized shm) |
 | RT-11 | S3 | native batch: a cancelled lane killed sibling calls; a stale lease could clear a newer start flag | WIP:native dadf98b |
@@ -48,7 +48,7 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | SDK-2 | S2 | Popups saved as an index: reordering options changes saved projects; `Is::Equals(f64)` compares an index (`wire.rs:549` `Popup`) | OPEN; WIP:ae-choices (Choice by id, Int, hidden) |
 | SDK-3 | S3 | Commands take no arguments or context (`plugin.rs:53` `CommandFn = Fn()`); no events or timers without a panel | OPEN; WIP:ae-invoke |
 | SDK-4 | S5 | ae-invoke copies `CompId`, `LayerId`, `Ref`, `PropRef`, `KeyRef` byte for byte from `doc.rs` (`invoke.rs:35`) | WIP:ae-invoke; must dedupe at merge (doc.rs is landed) |
-| SDK-5 | S3 | No `cx.cancelled()`; no seed, pixel aspect, working space, shutter, span, comp duration in `RenderCx` | OPEN; WIP:ae-cx |
+| SDK-5 | S3 | No `cx.cancelled()`; no seed, pixel aspect, working space, shutter, span, comp duration in `RenderCx` | FIXED in the kit (landed 307b3bb; `effect.rs` `Cx::cancelled`, `wire.rs` `RenderCx` fields); EffectCraft half (C1e) open |
 | SDK-6 | S3 | Merging ae-invoke breaks every plugin `.command(.., \|\| ..)` and EC builds until I1e | WIP:ae-invoke (follow-up) |
 | SDK-7 | S2 | Plugin API not tied to SDK: manifest `api` was author-typed | FIXED: `Contributions.api`, host refuses newer, `check` fails when lower (K1 5006bc4); `manifest.rs:11` API = 2 |
 | SDK-8 | S3 | Command shortcuts unvalidated; duplicate contribution ids; settings not checked against panels; popup/slider defaults unchecked | FIXED: `wire.rs:127,150,157`, `plugin.rs:283` (K1) |
@@ -58,9 +58,9 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | SDK-12 | S5 | Builder modifier in the wrong place panics inside `export!` OnceLock (`plugin.rs:90` `misplaced`): load trap, not a build error | OPEN |
 | SDK-13 | S5 | `Cx::f/bool/text/list` return 0/false/"" for a misspelt id (raw API used in docs) | OPEN (capabilities study 3) |
 | SDK-14 | S5 | Padding is one number for all sides; `MAX_PADDING` 4096 cuts huge glows (`wire.rs:911`) | OPEN |
-| SDK-15 | S3 | Project/layer data capped at 4 MiB per plugin; project deep-cloned per edit (`PluginData` `Vec<u8>`) | OPEN (D-AE root cause 5) |
+| SDK-15 | S3 | Project/layer data capped at 4 MiB per plugin; project deep-cloned per edit (`PluginData` `Vec<u8>`) | PARTLY FIXED: kit caps now 16 MiB per value, 256 MiB per plugin (a94fceb, landed a8d9613); EffectCraft `PluginData` is still `Vec<u8>`, so the per-edit deep clone remains (B1e) |
 | SDK-16 | S3 | `ParamKind::Mask` still reads an index through `Cx::index` | OPEN (AE-P1 follow-up) |
-| SDK-17 | S5 | `tr` not in `craft_plugin::prelude` | OPEN (U2 follow-up) |
+| SDK-17 | S5 | `tr` not in `craft_plugin::prelude` | FIXED on `run/BUG-SDK-17` (08b519d) |
 | SDK-18 | S3 | Missing capabilities blocking real plugins: transitions role, multi-output, audio effects, importers/exporters, sandboxed network, shared compute cache, GPU device-lost fallback, typed settings schema | OPEN (STATUS "left" 8; D-AE) |
 | SDK-19 | S5 | Pointer events lack modifiers; only the last pointer event per frame reaches a canvas; `read_file` cannot tell missing from failed; sliders have one range, no log | OPEN (issues.md, author reports) |
 | SDK-20 | S5 | ~418 `pub fn`, ~84 doc comments; `cargo doc` nearly empty (no-comment rule vs public SDK docs) | OPEN |
@@ -73,12 +73,12 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | UI-2 | S2 | Row identity positional; two equal rows drop a queued action | FIXED: `Item.key` (U1) |
 | UI-3 | S3 | A newer plugin with one new widget kind failed to parse in an older app | FIXED: `Widget::Unknown` and spec defaults (U1) |
 | UI-4 | S3 | Form labels, panel text, overlays, notices showed `@key` literally; plugins could not read the locale | FIXED: `words.rs`, `serve.rs:417` form localise, `host::locale()` (U2, merge 4e5d380) |
-| UI-5 | S3 | Panel opens without the app state it subscribes to (Tracker says "select a layer" with one selected) | OPEN (D-UI F5, U4 not done; PanelTest emulates it) |
+| UI-5 | S3 | Panel opens without the app state it subscribes to (Tracker says "select a layer" with one selected) | FIXED in the kit (00a5591, landed 9b344a9: `Retained::take_new_topics`); EffectCraft half (U4-EC) must call it |
 | UI-6 | S4 | Canvas hover makes one plugin call per mouse move | WIP:ui-widgets 97d4265 (opt-in hover) |
 | UI-7 | S4 | `Retained::push` walks the whole tree for menu ids on every push | WIP:ui-widgets 90a31b4 |
 | UI-8 | S3 | No disable for most widgets, no notice/primary/danger/link, no spinner, no end rows, canvas announced as "Plug-in drawing", no announcements | WIP:ui-widgets d11ca00, 97d4265 |
 | UI-9 | S2 | Widget ids hashed from label text: a label that changes in the same call as its click loses the click | OPEN (D-UI F6; `next_id` on WIP:ui-widgets, unverified) |
-| UI-10 | S5 | Painter font sizes are literals (`panel.rs:128-139`), ignore the app type scale | OPEN (D-UI F11) |
+| UI-10 | S5 | Painter font sizes are literals (`panel.rs:128-139`), ignore the app type scale | FIXED in the kit (0057e3f, landed aeaa093: `plugin-ui` `Theme::sizes`); EffectCraft half (U7-EC) must pass its sizes |
 | UI-11 | S5 | PanelTest addresses lists, canvases, drop targets by index, not key (ids not on the wire) | OPEN (U8 deviation) |
 | UI-12 | S3 | Panel events dropped when the panel call fails; the click that crashed the plugin is lost | unverified (issues.md) |
 
@@ -111,9 +111,9 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | ST-15 | S2 | Older binaries ignore newer store files and the new lock; power-loss directory sync only on publish path | OPEN (FOLLOWUPS) |
 | ST-16 | S4 | Manager eagerly fetches package JSON per card on one worker; errors discarded (`ext-manager/src/store.rs:191-198`) | OPEN |
 | ST-17 | S5 | Manager: no per-app active/pending version display; current and active conflated | OPEN (K2 follow-up) |
-| ST-18 | S5 | Manager consent window has no Escape and no initial focus; cards and details have no automation ids | OPEN (no `Escape` in `ext-manager/src/ui.rs`) |
+| ST-18 | S5 | Manager consent window has no Escape and no initial focus; cards and details have no automation ids | FIXED on `run/BUG-ST-18` (4750c62) for Escape and initial focus; automation ids still OPEN |
 | ST-19 | S5 | Manager Turn on in app scope, blank permission reason, uneven cards, filler "Permissions shown before install", tier as coloured text, no catalogue age | FIXED (K2 4f96c34f; `model.rs:398` toggles, `backend.rs:29` summary) |
-| ST-20 | S5 | `Incompatible::Older` says "or later" even for bounded or exact ranges (`compat.rs:23`) | OPEN |
+| ST-20 | S5 | `Incompatible::Older` says "or later" even for bounded or exact ranges (`compat.rs:23`) | FIXED on `run/BUG-ST-20` (6b22b81) |
 | ST-21 | S5 | Bundle digest still named `Bundle::digest()`; no catalogue dir / cached-revocations reader exposed; no Discover search by exact id | OPEN (FOLLOWUPS) |
 | ST-22 | S1 | Same-user processes with suite write access can alter consents, cache, digest folders and locks (cooperative store) | OPEN (by design, documented) |
 
@@ -121,10 +121,10 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 
 | ID | Sev | Problem | Status |
 |---|---|---|---|
-| CLI-1 | S3 | `craft-ext new` pins `craft-plugin` to `branch = "kit"` on the old repo URL (`cli/src/new.rs:20`): floats, and the branch is now `plugins` | OPEN |
-| CLI-2 | S5 | New plugins get `com.example.<name>` (`new.rs:74`) and `check` does not warn | OPEN |
-| CLI-3 | S3 | No `render`, `dev`, `bench`, `publish`, `catalogue`; these live in EC `xtask plugin` (duplicate toolchain) | OPEN; catalogue verify/resign only on WIP:catalogue-tool (old `ext-cli` crate, 221 behind) |
-| CLI-4 | S3 | `check` fixtures cannot set time, scale, float, masks, aux or per-layer images; 8-bit compare; refuses native-only plugins | OPEN (capabilities study 3) |
+| CLI-1 | S3 | `craft-ext new` pins `craft-plugin` to `branch = "kit"` on the old repo URL (`cli/src/new.rs:20`): floats, and the branch is now `plugins` | FIXED (5045889: `cli/src/new.rs` writes `KIT_URL` with the compile-time `rev`) |
+| CLI-2 | S5 | New plugins get `com.example.<name>` (`new.rs:74`) and `check` does not warn | FIXED on `run/BUG-CLI-2` (843ac28) |
+| CLI-3 | S3 | No `render`, `dev`, `bench`, `publish`, `catalogue`; these live in EC `xtask plugin` (duplicate toolchain) | PARTLY FIXED: `render`, `bench`, `dev` landed (470b4ca) and `craft-ext store index` builds, signs and verifies; no `publish`; catalogue resign only on WIP:catalogue-tool; EffectCraft `xtask plugin` not yet deleted |
+| CLI-4 | S3 | `check` fixtures cannot set time, scale, float, masks, aux or per-layer images; 8-bit compare; refuses native-only plugins | PARTLY FIXED (db80e41, landed 470b4ca: fixtures set time, scale, float, masks and layer pictures); left: aux planes, a compare finer than 8-bit, `check` on native-only plugins |
 | CLI-5 | S2 | Release selection: newest before platform check, no id/version check | FIXED (K2 f974b1de, shared `offer`/`checked_manifest`) |
 | CLI-6 | S4 | `craft-ext build` lacked simd128 | FIXED (P4, merge 542b69a); note: `CARGO_ENCODED_RUSTFLAGS` overrides `.cargo/config.toml` rustflags |
 | CLI-7 | S5 | `pin --check` skips invalid TOML manifests (EC `xtask/templates/Cargo.toml` still exists) | OPEN (A-P1 deviation; templates not moved) |

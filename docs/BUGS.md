@@ -196,12 +196,12 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | RP-2 | S2 | Pulse: null, effect and keys as three commands (`pulse/src/analyse.rs:83,85,94`): three undo steps, orphan null on failure; `AudioRequest` has no comp | OPEN |
 | RP-3 | S2 | Glide: `keys.interpolation` runs on the whole selection, clears flags on skipped keys (`glide/src/apply.rs:120`) | OPEN |
 | RP-4 | S4 | Ember: with expressions `param_history()` is None and every frame simulates from 0 (`ember/src/lib.rs:53`) | OPEN (unverified beyond grep) |
-| RP-5 | S2 | Forge 3D: `cache_put` failure ignored but keys returned (`forge-3d/src/lib.rs:24`) | OPEN |
-| RP-6 | S4 | Curves: failed thumbnail upload retried every UI frame (`curves/src/presets.rs:122`); per-instance state never pruned; preset apply is 2 undo steps | OPEN |
-| RP-7 | S2 | Tracker reads its own params by display name `effects/Track and Stabilise/min` (`tracker/src/stabilise.rs:5`) | OPEN |
-| RP-8 | S5 | Cookbook posterize ignores pass `origin`; measure task hard-codes 10 fps (`measure.rs:8`); Pin tool splits undo | OPEN |
-| RP-9 | S3 | All 13 plugins plus checks pin `craft-libs-plugin-beta` 9b93c99, a different repo and SDK from the hosted kit; goldens prove an old SDK against a new host | OPEN (25 pins; `k/plugins` not started) |
-| RP-10 | S5 | `plugins/README.md` has duplicate `## Ember`, `## Curves`, `## Retro` | OPEN |
+| RP-5 | S2 | Forge 3D: `cache_put` failure ignored but keys returned (`forge-3d/src/lib.rs:24`) | FIXED: F4 07a5a4175 (`a_mesh_the_cache_refused_gives_no_keys`) |
+| RP-6 | S4 | Curves: failed thumbnail upload retried every UI frame (`curves/src/presets.rs:122`); per-instance state never pruned; preset apply is 2 undo steps | PARTIAL: thumbnails sent once, ec 51fde3abc; preset apply as one undo step and per-instance pruning OPEN |
+| RP-7 | S2 | Tracker reads its own params by display name `effects/Track and Stabilise/min` (`tracker/src/stabilise.rs:5`) | FIXED: F4 07a5a4175 (reads its own effect by id) |
+| RP-8 | S5 | Cookbook posterize ignores pass `origin`; measure task hard-codes 10 fps (`measure.rs:8`); Pin tool splits undo | FIXED: F4 07a5a4175 (posterize origin, measure fps from `comp.info`, pin in one undo step) |
+| RP-9 | S3 | All 13 plugins plus checks pin `craft-libs-plugin-beta` 9b93c99, a different repo and SDK from the hosted kit; goldens prove an old SDK against a new host | FIXED: F4 07a5a4175 (all 13 on the kit SDK, `"api": 2`) |
+| RP-10 | S5 | `plugins/README.md` has duplicate `## Ember`, `## Curves`, `## Retro` | FIXED: F4 07a5a4175 (headings renamed; no check) |
 | RP-11 | S5 | Reference plugins hand-roll uniform layouts, defaults helpers (5 copies), parity harnesses (3), image helpers | OPEN (capabilities 6.1) |
 
 ## launcher

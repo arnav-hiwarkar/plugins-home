@@ -168,11 +168,11 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 
 | ID | Sev | Problem | Status |
 |---|---|---|---|
-| EU-1 | S3 | Keyboard: typed text only when `ui.focused == kind`; floating panels unproven; no Tab/Shift-Tab/Escape test into a plugin panel or form | OPEN (IMPROVE #10 todo) |
+| EU-1 | S3 | Keyboard: typed text only when `ui.focused == kind`; floating panels unproven; no Tab/Shift-Tab/Escape test into a plugin panel or form | FIXED: works; Tab, Shift-Tab, floating and Escape paths tested (U9 6339f014d, `run/BUG-EU-1` 1cadf875d) |
 | EU-2 | S5 | "Save preset…" name prompt missing; Plugins menu labels untranslated; "Install Folder…" and unsandboxed toggle removed | OPEN (FOLLOWUPS) |
 | EU-3 | S5 | Custom Effect Controls rows: height cached per uid, first frame after reload draws at old height | unverified |
-| EU-4 | S5 | Possibly dead `show_result_errors` branch and test fixture using removed `effect.installBundle` | unverified (issues.md) |
-| EU-5 | S5 | A click made just before a tab is hidden is delivered when it reopens; plugin labels lack automation ids | unverified (issues.md) |
+| EU-4 | S5 | Possibly dead `show_result_errors` branch and test fixture using removed `effect.installBundle` | STALE: `show_result_errors` is called from two places; nothing in `ui-egui` mentions `effect.installBundle` |
+| EU-5 | S5 | A click made just before a tab is hidden is delivered when it reopens; plugin labels lack automation ids | STALE: covered by `plugin_labels_get_automation_ids_in_draw_order_that_hold_their_text`; click-before-hide covered by the kit `Retained` test |
 | EU-6 | S5 | Docs still describe the removed plug-in system and dead links (`docs/gaps.md`, `docs/agents.md:698,779` and 9 more) | unverified (issues.md) |
 
 ## effectcraft-gpu

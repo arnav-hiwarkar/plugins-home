@@ -264,7 +264,10 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | TP-3 | S3 | EC CI step `python3 plugins/relock-checks.py --check` fails with 25 mismatches until RP-9 moves: plugins job red | OPEN |
 | TP-4 | S2 | `plugins/e2e.sh` checks only that 2 frames changed; goldens render through the kit harness, not the app | OPEN (renamed honestly by E2; app-path goldens not done) |
 | TP-5 | S5 | `lib.sh` uses a provided `CLI` with no helper beside it silently | OPEN |
-| TP-6 | S5 | EC `docs/plugin-system.md:37` documents `cargo xtask plugin new`, which xtask does not have | OPEN |
+| TP-6 | S5 | EC `docs/plugin-system.md:37` documents `cargo xtask plugin new`, which xtask does not have | STALE: `xtask plugin new` exists (`effectcraft/xtask/src/plugin/mod.rs:277`); the real problem is two toolchains, WORKFLOWS W6 |
+| TP-9 | S3 | EC CI `kit` job is permanently broken: `pluginkit.yml:174` greps `?branch=kit#` from a lock that now pins `?rev=df49f49`, and checks out the OLD repo (`:179`) | OPEN (WORKFLOWS W3) |
+| TP-10 | S3 | `craft-ext pin` enforces the OLD repo: `KIT_URL` (`craft-extensions/crates/cli/src/pin.rs:6`) and `craft-ext new` (`new.rs:20`, `branch = "kit"`) name `craft-extensions-plugin-beta` | OPEN (WORKFLOWS W4) |
+| TP-11 | S1 | The catalogue's only package (`film-looks`) has an old `schema = 2` manifest and an all-zero commit, so kit apps likely cannot install it; the re-sign tool lives only on an orphaned branch; the local catalogue clone has no GitHub remote | OPEN (WORKFLOWS W1-W2) |
 | TP-7 | S5 | Packaging: macOS, Flatpak, nfpm, Nix never built; riscv64 helper and shared nightly producer unchecked; `package` CI job runs the test binary, not `bin/effectcraft-cli` | OPEN |
 | TP-8 | S5 | Upstream patch: 199 modified and 32 deleted upstream files (helper-host, Plug-in Library); 1-2 day rejoin per week of upstream | OPEN (purge and smaller patch not started) |
 | TP-9 | S5 | Two parallel 11-28 merges half done and uncommitted (ae-choices, ae-cx into kit); caps2 mid-merge; map and correct have unchecked WIP commits | OPEN |

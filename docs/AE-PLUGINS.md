@@ -16,7 +16,9 @@ we ship is named after them.
 
 ## 0. Summary
 
-- 62 entries. **Can build today: 19. Partly: 39. Cannot: 4.**
+- 100 entries. **Can build today: 34. Partly: 58. Cannot: 8.** Entries 1-62: 19 / 39 / 4; entries 63-100
+  (section 2.10, added later on 2026-11-28): 15 / 19 / 4. The ordered plan to make all 100 buildable is
+  [ROADMAP.md](ROADMAP.md).
 - "Today" means: an author can ship it against the kit as EffectCraft runs it now. EffectCraft's pin predates two
   landed kit features, the typed document API (D1, `cx/plugin-sdk/src/doc.rs`) and full masks with host coverage
   (M1, `cx/plugin-sdk/src/mask.rs:32`, `Cx::mask_coverage` `cx/plugin-sdk/src/effect.rs:226`):
@@ -201,6 +203,51 @@ or more).
 | 60 | Trapcode Sound Keys | analyses frequency bands and writes keyframes | AUD DOC UNDO PNL | Can | works; three undo steps and the active comp only until D1e | proof `ec/plugins/pulse`; D1e (comp in `AudioRequest`) | D1e | S |
 | 61 | Audio spectrum and waveform effects | draw bars, rings or lines that react to a layer's audio at render time | AUD PX ARND | Partly | ARND (audio refused in render, `gate.rs:12`) | NOT PLANNED (bake with a task as Pulse does) | audio read in render origin | M |
 | 62 | Audio effect plugins | echo, EQ, reverb, de-noise on a layer's sound | AFX | Cannot | AFX | A1/A1e (D-AE `plugins/echo`) | A1e | M |
+
+### 2.10 More effects, 3D, tools and out-of-scope products (entries 63-100, added 2026-11-28)
+
+Same columns as above, without **EC change**. The units that close each blocker, and the phase each entry becomes buildable in, are in [ROADMAP.md](ROADMAP.md) §10. New capability names (N-DOC2, N-CAT, N-FILEP, N-SIMP, N-GPUC and others) are designed in ROADMAP §8. The section 3 counts cover entries 1-62; ROADMAP §10 ranks units over all 100.
+
+| # | Entry | What it does | Needs | Today | Blocked by | Covered by | Effort |
+|---|---|---|---|---|---|---|---|
+| 63 | Video Copilot Orb | 3D planets and spheres, lit by comp lights | SC GD HDR | Can | - | - | S |
+| 64 | VC Reflect | floor/surface reflections of a layer | PX NB LI | Can | - | - | S |
+| 65 | VC Color Vibrance | tint highlights, vibrance | PX | Can | - | - | S |
+| 66 | Knoll Light Factory | lens flares with occlusion and a designer | PX LI SC OV PNL | Can | - | proof halo | M |
+| 67 | Data Glitch / Glitchify | data-corruption glitches | PX NB OT | Can | - | - | S |
+| 68 | Pixel Sorter | sort pixel runs by luma/hue | PX NB | Can | very wide runs hit PAD only if the frame grows | - | S |
+| 69 | Datamosh | carry motion between frames, smear I-frames | OT NB SIM PERF | Partly | each frame depends on the previous ones: needs a simulation cache that survives random access, and speed | PERF; N-SIMP | M |
+| 70 | Damage / VHS stylisers | tape, film damage, scanlines | PX NB OT | Can | - | - | S |
+| 71 | Mettle FreeForm Pro | displace and extrude layers as 3D meshes | LI SC GD | Can | - | proof forge-3d | M |
+| 72 | 360/VR toolkits (SkyBox-class) | equirect transforms, VR blur, converters | PX NB SC | Can | - | - | M |
+| 73 | Lenscare-class depth of field | lens blur driven by a depth layer | LI NB HDR | Can | - | - | M |
+| 74 | Lens distortion matchers (RE:Lens-class) | add or remove lens distortion | PX NB | Can | - | - | S |
+| 75 | Supercomp-class compositing | light wrap, edge blend, atmosphere | LI NB HDR | Can | - | - | M |
+| 76 | Cast-shadow effects | shadows from a layer and comp lights | LI SC | Can | - | - | M |
+| 77 | Magic Bullet Cosmo | skin smoothing that keeps detail | PX NB | Can | - | - | M |
+| 78 | Magic Bullet Denoiser / DE:Noise | temporal denoise | OT NB PERF | Partly | as Neat (#28): speed, SRC4 on the GPU path | PERF-*, K3 | L |
+| 79 | Magic Bullet Film / Renoiser | film stock emulation, grain | PX NB HDR | Can | - | - | M |
+| 80 | Particle Illusion | library-driven particle emitters | PX SC GD GI SIM PRM | Partly | render context (seed, shutter), typed params, speed | C1, P1, PERF | XL |
+| 81 | 3D Invigorator / ProAnimator | extruded 3D text and logos | GD SC TXT GLY FILE | Partly | GLY for live text; logos from SVG need FILEP | N-GLY, N-FILEP | L |
+| 82 | GPU fluid / smoke simulation | 2D/3D fluid and smoke | SIM GPUC GD | Partly | no writable GPU buffers kept between frames (GPUC); CPU wasm only | N-GPUC | XL |
+| 83 | Camera rigs / Sure Target-class | target, orbit and dolly rigs from nulls and expressions | DOC UNDO EXP INV | Partly | DOC-EC, INV | D1e, I1e | S |
+| 84 | TypeMonkey / Text Evo | kinetic type: text layers per word, plus a camera | DOC UNDO TXT INV PNL | Partly | DOC-EC, INV | D1e, I1e | M |
+| 85 | AutoFill-class | fills that grow along shapes and boundaries over time | LI SHP SIM | Partly | growth across frames needs a stable simulation cache; MSK-EC | M1e; N-SIMP | M |
+| 86 | Explode Shape Layers-class | split and merge shape-layer contents | DOC SHP UNDO | Partly | DOC-EC; writing shape contents beyond masks needs a `SetValue` path on shape props | D1e | S |
+| 87 | Ray Dynamic Color / Texture | palette controller linked to many layers by expressions | DOC EXP PNL INV | Partly | DOC-EC, INV | D1e, I1e | M |
+| 88 | Expressionist-class editor | expression code editor panel | PNL DOC EXP | Partly | DOC-EC; no syntax-highlighted code editor widget | D1e; N-CODE | M |
+| 89 | iExpressions-class packs | parametrised expressions applied to properties | DOC EXP INV | Partly | DOC-EC, INV | D1e, I1e | S |
+| 90 | True Comp Duplicator-class | deep-duplicate comps and replace footage | N-DOC2 | Partly | typed project-item ops (only untyped `DocOp::Command` today) | N-DOC2 | M |
+| 91 | Project organisers / batch rename / collect files | tidy, rename and collect projects | DOC N-DOC2 FILE | Partly | DOC-EC; N-DOC2 (folders, items); collecting needs `files.write` | D1e; N-DOC2 | S |
+| 92 | FX Console-class | search and apply effects, frame snapshots | CAT DOC INV PNL | Partly | CAT, INV, DOC-EC | I1e, D1e; N-CAT | S |
+| 93 | Templater-class data versioning | data file to many comps and renders | DOC N-DOC2 FILE | Partly | DOC-EC, N-DOC2 (duplicate comp, queue renders), FILEP | D1e; N-DOC2 | L |
+| 94 | GifGun-class exporters | GIF, WebP, APNG output | IO | Partly | exporter modules (IO) | X1/X1e | M |
+| 95 | Render farm managers (Deadline/RenderGarden-class) | split renders across processes and machines | PROC NET | Cannot | PROC, NET | N-NET, N-PROC (owner-gated) | - |
+| 96 | GEOlayers-class maps | animated maps from online tile and geo data | NET | Cannot | NET | N-NET, N-PROC (owner-gated) | - |
+| 97 | In-app stock browsers | browse, licence and import stock | NET LIC | Cannot | NET, LIC | N-NET, N-PROC (owner-gated) | - |
+| 98 | Data-driven charts | bar, line and pie charts from CSV/JSON | PX FILE DOC | Partly | per-instance data file lost on reopen (FILEP); or DOC-EC for shape-based charts | N-FILEP, D1e | M |
+| 99 | Cloud generative AI in the comp | text-to-image or video inside the app | NET ML | Cannot | NET | N-NET, N-PROC (owner-gated) | - |
+| 100 | AI colour match | match shots with a learned model | ML PX | Partly | ML (native only, no Windows) | N-ML | L |
 
 ## 3. Ranked capability gaps
 

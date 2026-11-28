@@ -46,8 +46,14 @@ Known break on kit `plugins`: five lifecycle tests fail (a test manifest lacks `
 
 ## Next, in order
 
-1. Purge plan for EffectCraft (upstream loader, Plug-in Library, helper-host, old scripts, duplicate xtask
-   tooling), then do it on a branch from `plugins`.
+The full ordered plan, with units, designs and the phase each of the 100 plugins becomes buildable in, is
+[docs/ROADMAP.md](docs/ROADMAP.md). Steps 1-5 below are its Phase 0. Cross-app design: [D-SUITE](docs/reference/designs/D-SUITE.md);
+workflow fixes, with the urgent ones first: [docs/WORKFLOWS.md](docs/WORKFLOWS.md) §0 (catalogue expiry W1 is the
+only item with a date).
+
+1. Purge what is left in EffectCraft: old scripts (owner decision F8 in the roadmap: keep until Phase 1 closes)
+   and duplicate xtask tooling. Upstream's wasm loader, Plug-in Library and helper-host are already gone on
+   `plugins` (`267b56c92`).
 2. EffectCraft onto the current kit on one branch, feature by feature, each usable when it lands.
 3. Merge the finished `wip/` kit branches as part of step 2.
 4. Reference plugins onto the kit SDK (they still build against craft-libs-plugin-beta `9b93c99`).

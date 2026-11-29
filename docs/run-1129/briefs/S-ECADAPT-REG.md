@@ -19,3 +19,7 @@ I1e    It can run beside steps 4 and 5. The only shared file is `engine/src/lib.
 ## Step 6b (orchestrator, from Kit-2 step 1)
 
 The fifth process static is `effectcraft_project::declare_reads_other_frames`, keyed by effect id and shared by two registries. Its data, the set of effect ids that read other frames, becomes part of `Effects`, and the project API takes it as a parameter. `effectcraft-project` must not depend on the effects crate. Test: two sessions that register one effect id with different reads each see their own.
+
+## Step 6 must also flip (orchestrator, from Kit-2 step 2)
+
+Until step 6, `EffectEnv.effects = None` reads `dynamic::shared()`, so plugin effects keep rendering between steps. Step 6 deletes `shared()` and makes `None` mean "built-ins only, no plugin effects". Test: a render with no session effects draws built-ins and refuses a plugin effect id.

@@ -15,3 +15,7 @@ OWNS   `crates/effects/**`, `crates/render/src/{lib.rs,pipeline.rs}`, `crates/gp
 NOT    `engine/src/docs.rs` before step 6 (N-CATe), `engine/src/docs/edit.rs` (N-DOC2e), `crates/plugin/src/{panels.rs,gate.rs,forms.rs,locale.rs}` and `ui-egui/src/dock.rs` (S-ECADAPT 4b/4c), `cmd/plugin.rs` (I1e), `plugins/**`.
 N-CATe Runs before step 6, in parallel with steps 1 to 5. N-CATe owns `engine/src/docs.rs` (`catalogue`) and `engine/src/tests/docs.rs`, and calls the free `dynamic::owners()`/`effectcraft_effects::all()`/`contributed::presets`; those keep working through step 5 as `shared()` wrappers. REG step 6 starts only after N-CATe has landed and turns those calls into `session.effects` methods (a mechanical change with no semantic one). If N-CATe has not landed when step 5 is done, REG pauses there; it does not edit `docs.rs` around it.
 I1e    It can run beside steps 4 and 5. The only shared file is `engine/src/lib.rs` (one Session field each); resolve by keeping both.
+
+## Step 6b (orchestrator, from Kit-2 step 1)
+
+The fifth process static is `effectcraft_project::declare_reads_other_frames`, keyed by effect id and shared by two registries. Its data, the set of effect ids that read other frames, becomes part of `Effects`, and the project API takes it as a parameter. `effectcraft-project` must not depend on the effects crate. Test: two sessions that register one effect id with different reads each see their own.

@@ -8,17 +8,17 @@ Disk: delete a lane's target dir when the lane moves on (the Mac disk filled onc
 
 ## Coders (send the next unit to the same thread)
 
-Owner at ~12:00: archbox is slow, so it keeps one coder (the Spine); the Mac runs 5 coders behind the 3 build slots of RULES 19. Free disk as lanes move on.
+Owner at ~13:30: at most 4 Mac coders for 3 slots. The landing gets the slots first (`wt/.slots/hold`; remove it when API 3 lands). Gates run with no fail-fast, sccache is on, and `run/integ` (INTEG) is gated about every hour. S-ECADAPT, I1e and N-CATe are on the Mac; archbox takes plugin crates and verification.
 
 | Lane | Where | Thread id | Now, then |
 |---|---|---|---|
-| API3-INT (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A9167b46f-4389-49e5-8210-070e57425a98` | ec api3-land: merge S-DOCe, Invoke.keys fill (glide), E7 gate, merge `run/api3-fix-ui` |
+| API3-INT (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A9167b46f-4389-49e5-8210-070e57425a98` | finish the break, then INTEG: `run/integ` (kit + ec), merge each pushed unit, gate about every hour, bisect a red batch |
 | UI coder (Fable) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A3c5029e7-6e15-448a-9fe7-a0b587c923db` | group 6 ui-egui fix on `run/api3-fix-ui`; then N-DOC2e, N-CATe (after S-ECADAPT) |
 | Kit-2 (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A0128ec6b-5ff5-4c18-9c88-caa3b1b25c2e` | QW-HELPERENV/ENABLE/PINCHECK/STORECORRUPT pushed; P1-PRESETS, P1-ORGANISER, then P1-RIG after I1e |
-| P1 Mac (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Ab362a74d-ae3b-42b2-9c35-c2ae9a4339b5` | P1-STROKE, P1-PARTICLES; then P1-PALETTE after I1e and N-CATe |
-| QW-B (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3A2dff8646-aa49-42a4-bdb1-cddd074b2365` | QW-MISPLACED, TIMELIMIT, STAGING, WGPUSTOP, LAUNCHTZ |
+| P1 Mac (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Ab362a74d-ae3b-42b2-9c35-c2ae9a4339b5` | P1 work done; now S-ECADAPT (from the Spine's handoff), then I1e, then N-CATe |
+| QW-B (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3A2dff8646-aa49-42a4-bdb1-cddd074b2365` | closed (9 units pushed; QW-RP10 9de0c7cc8 not gated) |
 | Planner (Opus, design) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Aec57cd03-c991-4926-bb73-bbe51ab3ffee` | idle; design questions |
-| Spine (Fable) | archbox env `45dda522-94a5-416b-b4d9-3a185100979a` | `mcp:launch:6f5cbc0820e64cb7ca090dcfb1daea0e19e74b1fadc892be646bab189dda35a2` | S-ECADAPT, then I1e (on the Invoke.keys slice) |
+| Spine (Fable) | archbox env `45dda522-94a5-416b-b4d9-3a185100979a` | `mcp:launch:6f5cbc0820e64cb7ca090dcfb1daea0e19e74b1fadc892be646bab189dda35a2` | handing S-ECADAPT to the Mac; then plugin crates and verification on archbox |
 | Render | archbox | `mcp:launch:ef4050e2ff61c804ef85eff715288d38f096bf3bbf71fdad4319600fc38f0ff2` | closed: `run/check-crates` 8b0043d4e (gated on the pre-merge tree only; re-gate on the Mac at landing) |
 | A4 | archbox | `mcp:launch:9750f94fd66b5d1af33d497a3785ade272b0e516c0f30ce9965dfde45c4351e7` | closed (QW-CURVESPRUNE 6f0da2d8f pushed) |
 

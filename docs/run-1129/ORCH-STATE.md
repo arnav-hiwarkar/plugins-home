@@ -27,7 +27,8 @@ No coders are added (owner). P1-RIG and all designs are next-run.
 
 ## In review
 - S-ECADAPT: **blocked** by A (3 findings in 4c: plugin panels cross the JSON/control boundary as `plugin-slot:N`). Fix: UI coder on `run/ecadapt-4c-fix`, which P1 merges. Left, not blocking: `Tool::Plugin(SlotId)`. The controls fix 2f051d44f looks right.
-- I1e: **blocked** by A (Time and timer posts queue without bound; a right-click picks an unselected layer; a stray `Cargo.lock`). Fix: P1 coder on `run/I1e`. S-ECCONF **approved**.
+- I1e: fixes written (queue per (plugin, topic or timer); the right-click layer; Cargo.lock removed), being reverted to prove the tests; push due. P1-RIG parked on `wip/p1-rig` for the next run.
+- I1e (earlier): **blocked** by A (Time and timer posts queue without bound; a right-click picks an unselected layer; a stray `Cargo.lock`). Fix: P1 coder on `run/I1e`. S-ECCONF **approved**.
 - N-CATe **approved** (B). QW-CONFKIT **approved** (A). REG steps 1-4 **approved** (B); for step 6, key the GPU cache by a unique registry id plus build digest, not the address.
 - P1-PALETTE + QW-PRESETVALUES: **blocked** by B (text presets go to `anim.applyBuiltinPreset`; also fix the `recent.json` refusal). Fix: UI coder after 4c-fix.
 - QW-SCHEMAPRESET **approved** (B). It adds a public `CatalogueItem.apply_prop`, which breaks ec struct literals, so it pairs with the palette fix's re-pin. REG 5b **approved** (B); in 5c, key the menu cache by registry id plus generation.

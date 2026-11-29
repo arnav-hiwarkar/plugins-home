@@ -24,7 +24,10 @@ System: [ORCH-SYSTEM.md](ORCH-SYSTEM.md) (owner, ~18:10; wins over RULES/CODER).
 Coders still to add when READY.md has ≥2 briefs per idle coder: 1 feature (Opus), 2 quick-win (Sonnet).
 
 ## In review
-S-ECADAPT, I1e and S-ECCONF (A); N-CATe, palette with QW-PRESETVALUES, REG 1-4 (B); U-CI (A) once it is pushed.
+- S-ECADAPT: **blocked** by A (3 findings in 4c: plugin panels cross the JSON/control boundary as `plugin-slot:N`). Fix: UI coder on `run/ecadapt-4c-fix`, which P1 merges. Left, not blocking: `Tool::Plugin(SlotId)`. The controls fix 2f051d44f looks right.
+- I1e: **blocked** by A (Time and timer posts queue without bound; a right-click picks an unselected layer; a stray `Cargo.lock`). Fix: P1 coder on `run/I1e`. S-ECCONF **approved**.
+- With B: N-CATe, palette with QW-PRESETVALUES, REG 1-4. Next for A: QW-CONFKIT, then the re-reviews, then U-CI.
+- SAVEDID-K: owner decision asked (slash saved ids); waiting.
 
 ## In CI
 None yet: U-CI is building the gate. Until it lands, the old local gates apply.

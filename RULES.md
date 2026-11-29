@@ -77,6 +77,11 @@ These owner changes hold for run-1129 and end with it. Everything above still ho
 
 - **RULES 22.** Up to 3 coders on the Mac and 3 on archbox at once (owner, later on 2026-11-29). Design and
   management agents (one-page designs, the orchestrator) are counted apart from coders. No standing planners.
+- **RULES 22, revised (owner, ~12:00 on 2026-11-29).** archbox is slow: at most one coder there (the Spine, to finish
+  S-ECADAPT and I1e). The Mac takes more than 3 coders (5 now). The Mac build cap in RULES 19 is unchanged (3 builds,
+  `-j 3`), so extra coders write code while they wait for a build slot. Free disk as work moves on: delete a lane's
+  target dir and its worktree once its head is pushed and landed or parked, and remove cargo git checkouts that no
+  pin uses.
 - **RULES 7, 21.** A unit lands when the merged tree passes these on every crate it touched:
   `cargo check -p <crate> --all-targets`, `cargo clippy -p <crate> --all-targets -- -D warnings`,
   `cargo fmt --all --check`, and `cargo nextest run -p <crate> <filter>` for the unit's named tests and the tests of

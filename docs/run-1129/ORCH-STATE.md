@@ -19,7 +19,7 @@ Owner at ~12:00: archbox is slow, so it keeps one coder (the Spine); the Mac run
 | QW-B (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3A2dff8646-aa49-42a4-bdb1-cddd074b2365` | QW-MISPLACED, TIMELIMIT, STAGING, WGPUSTOP, LAUNCHTZ |
 | Planner (Opus, design) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Aec57cd03-c991-4926-bb73-bbe51ab3ffee` | idle; design questions |
 | Spine (Fable) | archbox env `45dda522-94a5-416b-b4d9-3a185100979a` | `mcp:launch:6f5cbc0820e64cb7ca090dcfb1daea0e19e74b1fadc892be646bab189dda35a2` | S-ECADAPT, then I1e (on the Invoke.keys slice) |
-| Render | archbox | `mcp:launch:ef4050e2ff61c804ef85eff715288d38f096bf3bbf71fdad4319600fc38f0ff2` | closing: push `run/check-crates`, clean up |
+| Render | archbox | `mcp:launch:ef4050e2ff61c804ef85eff715288d38f096bf3bbf71fdad4319600fc38f0ff2` | closed: `run/check-crates` 8b0043d4e (gated on the pre-merge tree only; re-gate on the Mac at landing) |
 | A4 | archbox | `mcp:launch:9750f94fd66b5d1af33d497a3785ade272b0e516c0f30ce9965dfde45c4351e7` | closed (QW-CURVESPRUNE 6f0da2d8f pushed) |
 
 Send with `t3_thread_send` (`environmentId` for archbox). `mode: steer` only reaches a running turn; otherwise `auto`/`queue`.

@@ -27,7 +27,10 @@ No coders are added (owner). P1-RIG and all designs are next-run.
 
 ## In review
 - S-ECADAPT: **blocked** by A (3 findings in 4c: plugin panels cross the JSON/control boundary as `plugin-slot:N`). Fix: UI coder on `run/ecadapt-4c-fix`, which P1 merges. Left, not blocking: `Tool::Plugin(SlotId)`. The controls fix 2f051d44f looks right.
-- I1e: fixes written (queue per (plugin, topic or timer); the right-click layer; Cargo.lock removed), being reverted to prove the tests; push due. P1-RIG parked on `wip/p1-rig` for the next run.
+- I1e 68fa41b78 **approved** (A): coalescing, right-click layer, lock removed. Ready for batch 5.
+- U-CI **approved** (A): kit e4058d3, ec 1c1c12ad2, launcher 3516348. Owed: header comments removed, kit and ec runs green. Then land, then probe.
+- S-ECADAPT 4c fix 563635f77 pushed (UI coder, 508/508). P1 fast-forwards S-ECADAPT; INTEG merges and reruns ui-egui and panels; A re-reviews the fix diff.
+- I1e (older): fixes written (queue per (plugin, topic or timer); the right-click layer; Cargo.lock removed), being reverted to prove the tests; push due. P1-RIG parked on `wip/p1-rig` for the next run.
 - I1e (earlier): **blocked** by A (Time and timer posts queue without bound; a right-click picks an unselected layer; a stray `Cargo.lock`). Fix: P1 coder on `run/I1e`. S-ECCONF **approved**.
 - N-CATe **approved** (B). QW-CONFKIT **approved** (A). REG steps 1-4 **approved** (B); for step 6, key the GPU cache by a unique registry id plus build digest, not the address.
 - P1-PALETTE + QW-PRESETVALUES: **blocked** by B (text presets go to `anim.applyBuiltinPreset`; also fix the `recent.json` refusal). Fix: UI coder after 4c-fix.

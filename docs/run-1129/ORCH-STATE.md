@@ -38,7 +38,7 @@ No coders are added (owner). P1-RIG and all designs are next-run.
 - QW-SCHEMAPRESET ec half 12a7c9563 **approved** (B). INTEG re-pins to kit integ 85982bb (confkit + schemapreset), with `apply_prop: None` in `plugins/presets/src/tests.rs:46`.
 - Both reviewers found no agent-directed text in any reviewed diff or commit, and now block on it.
 - REG step 5 (dfe19cc05) **approved** (B). The manage.rs conflict with N-CATe resolves by keeping both; INTEG has the note. Kit-2 is doing 5b merge, then 5c (with the gate.rs callers :206/:479/:500), then 6 and 6b.
-- REG 5c pushed 3ebaba518 (Kit-2): plugin 208/208, ui-egui 1699/1699, engine group 1707/1707. Under review (B). Next: merge the 4c fix 563635f77, then 6 (engine lib.rs:403, render pipeline.rs:185, effects lib.rs:751, gpu tests plugin.rs:96/462/466; GPU cache keyed by registry id plus digest), then 6b. For A: the S-ECADAPT and I1e fix diffs, then U-CI.
+- REG 5c pushed 3ebaba518 (Kit-2): plugin 208/208, ui-egui 1699/1699, engine group 1707/1707. **Approved** (B). NEXT_ID is exempt from the step 6 static grep (an id counter with no plugin state). Next: merge the 4c fix 563635f77, then 6 (engine lib.rs:403, render pipeline.rs:185, effects lib.rs:751, gpu tests plugin.rs:96/462/466; GPU cache keyed by registry id plus digest), then 6b. For A: the S-ECADAPT and I1e fix diffs, then U-CI.
 - SAVEDID-K: owner decision asked (slash saved ids); waiting.
 - ~19:00, the "Owner:" block in Kit-2's report: the owner confirmed it was theirs (pasted from a side chat) and applied it directly at ~19:30.
 
@@ -47,7 +47,7 @@ None yet: U-CI is building the gate. Until it lands, the old local gates apply.
 
 ## Batches
 - 4: ec `run/integ` c4da20c86 (S-ECADAPT with the controls fix, N-CATe, FIX-CLI-TASK, the new plugins head), pinned to kit c96d3b9. **Full gate green:** 5366/5368 (the 2 known cryptomatte) and all 16 plugin crates. Still owed: the 4c-fix merge, the ui-egui and panels rerun, and A's approval.
-- 5: I1e 68fa41b78 (approved), `run/p1-palette-fix` 64487318d (approved; it holds QW-SCHEMAPRESET 12a7c9563), the 4c comment cleanup (UI coder, pending push), kit integ 85982bb (confkit and schemapreset, both approved). One re-pin commit, which also adds `apply_prop: None` in presets tests and drops the comment at palette panel.rs:58-59.
+- 5: I1e 68fa41b78 (approved), `run/p1-palette-fix` 64487318d (approved; it holds QW-SCHEMAPRESET 12a7c9563), the 4c cleanup d78558e04 (A re-reviewing), kit integ 85982bb (confkit and schemapreset, both approved). One re-pin commit, which also adds `apply_prop: None` in presets tests and drops the comment at palette panel.rs:58-59.
 
 ## Designs (architect, committed ff6bbed)
 This run: RP4-HISTORY (step 1 can start on `run/ecadapt-reg`), N-ARND (kit K1/K2 now; ec E1 after REG 6), P1-ENTRIES (10 M proof plugins; PE-CONTROLS, CAMRIG, EXPLODE, LIMB and TAO can start now) and DOC-TEXT. Next run: PROOF-APP, UI-SPLIT.

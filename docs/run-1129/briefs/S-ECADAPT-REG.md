@@ -23,3 +23,32 @@ The fifth process static is `effectcraft_project::declare_reads_other_frames`, k
 ## Step 6 must also flip (orchestrator, from Kit-2 step 2)
 
 Until step 6, `EffectEnv.effects = None` reads `dynamic::shared()`, so plugin effects keep rendering between steps. Step 6 deletes `shared()` and makes `None` mean "built-ins only, no plugin effects". Test: a render with no session effects draws built-ins and refuses a plugin effect id.
+
+## Step 5b: the Effect menu is built per session (Kit-2, after step 5)
+
+The menu bar is `static BAR: OnceLock` (`engine/src/menus.rs:313`). The parser expands `@effects` there once, through `effect_categories()` (`:541`, `:579`) over the shared registry, so a plugin effect from one session shows in every session's menu, and an effect installed later never shows.
+- `parse` turns `@effects` into `MenuNode::Dynamic { name: "effects" }`, so `BAR` stays a constant tree with no registry in it.
+- `dynamic_nodes(s, "effects", cx)` (`:191`) answers `effect_categories(&s.effects)`: the same submenus as today, sorted the same way. Frontends already draw `Dynamic` nodes through `dynamic_nodes`, so ui-egui needs no change. Check `menus/bar.rs` and the layer context menu.
+- Cache: a Session field `effect_menu: Mutex<Option<(u64, Arc<Vec<MenuNode>>)>>` keyed by `s.effects.generation()`. Rebuild only when the generation differs; otherwise hand back the cached `Arc`'s nodes.
+- `entries()` skips `Dynamic`, so effect items leave it. Add `entries_in(s: &Session)`, which also expands `effects`. Move the callers that need effect items onto it (`settings/shortcuts.rs:190` if it lists effect shortcuts; `ui-egui/src/i18n.rs:9088,9213`; `menus/bar.rs:278`); the rest keep `entries()`.
+- Tests (engine `menus/tests.rs`): `the_effect_menu_lists_a_plugin_effect_registered_on_this_session_only` (two sessions, one registration); `the_effect_menu_is_rebuilt_only_when_the_registry_generation_changes` (two asks give `Arc::ptr_eq` nodes; a `register` gives new nodes with the effect). Update the existing tree tests so they expect the `Dynamic` node.
+- OWNS `engine/src/menus.rs`, `engine/src/menus/tests.rs`, the one Session field (`engine/src/lib.rs`, next to `effects`), and the `entries_in` caller lines. Gate: effectcraft-engine (nextest `menus`); check + clippy on effectcraft-ui-egui.
+
+## Step 5c: the other callers of the shared registry (Kit-2, after 5b)
+
+Each caller gets the `Effects` of the session it serves. None falls back to `builtin` unless the id can only be a built-in.
+1. `expr_tools::param_state` (`engine/src/cmd/expr_tools.rs:72`): delete it and keep `param_state_in(effects, ..)`. Callers pass `&session.effects`: `ui-egui/src/panels/effect_controls/rows.rs:836` and `plugin/src/panels.rs:90` (`pressable`).
+   Owner of `panels.rs:83-90`: this step, as one `use` line and one call. I1e does not edit `pressable`; I1e's lines are `:41`, `:749` and `Seen`. Whichever lands second merges. Neither rewrites the other's lines.
+2. `script/src/model.rs:59,725`: `query` and `resolve_add` already have `s`, so use `s.effects.all()` and `s.effects.lookup(name)`.
+3. `lottie/src/import.rs:340-341`: `import` takes `effects: &Effects`. `engine/src/cmd/lottie.rs:44` passes `&s.effects`, and the import uses `effects.find`/`effects.instantiate`. The Lottie map names built-ins, but the instance setup stays the registry's.
+4. `automation/src/tools.rs:260`: the tool talks to a `Backend` (possibly remote), not a session. Read the name with `b.exec("effect.list", {"filter": id})`, pick the entry whose `id` equals `effect` exactly, and fall back to the id. No engine import.
+5. `plugin/src/data_only.rs:15-37`: `check(bundle, effects: &Effects)`. `preset_values` uses `effects.find`, and `register`/`unregister` use `effects.replace`/`effects.remove`. The plugin crate's caller passes the `Arc` that `Ec` holds (step 5).
+6. Kit-2's list missed these; move them here unless step 5 already has: `ui-egui/src/frames.rs:615,1516` (`comp_content_key(shared(), ..)` takes the app session's `effects`), and `engine/src/background/remote.rs:299` (a background session gets the parent session's `Arc`, not `shared()`). Leave `engine/src/lib.rs:401`, `render/src/pipeline.rs:185` and `effects/src/lib.rs:751` to step 6, which flips them. `gpu/src/tests.rs:926` is a test: give it a fresh `Effects`.
+- Tests:
+  - `a_data_only_preset_for_an_effect_only_another_session_has_is_refused` (plugin)
+  - `the_script_effects_query_lists_this_sessions_plugin_effects` (script)
+  - `a_lottie_import_finds_its_effects_through_the_registry_it_is_given` (lottie, with an empty `Effects`: built-ins still found)
+  - `add_effect_names_its_undo_step_after_the_effect` (automation, through `effect.list`)
+  - `a_background_session_sees_its_parents_plugin_effects` (engine)
+- Gate: effectcraft-engine, -script, -lottie, -automation, -plugin, -ui-egui; check on the apps.
+- After 5c, `git grep -n "dynamic::shared()" crates apps` must list only step 6's three lines and the `dynamic.rs`/`contributed.rs` wrappers that step 6 deletes. Report the output.

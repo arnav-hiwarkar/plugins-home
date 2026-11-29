@@ -81,7 +81,8 @@ These owner changes hold for run-1129 and end with it. Everything above still ho
   S-ECADAPT and I1e). The Mac takes more than 3 coders (5 now). The Mac build cap in RULES 19 is unchanged (3 builds,
   `-j 3`), so extra coders write code while they wait for a build slot. Free disk as work moves on: delete a lane's
   target dir and its worktree once its head is pushed and landed or parked, and remove cargo git checkouts that no
-  pin uses.
+  pin uses. Delete a target dir only when its lane has reported done; "no open files" is not enough, because a
+  lane between two builds has nothing open (a coder's target was lost mid-gate at 12:51).
 - **Throughput (owner, ~13:30 on 2026-11-29).**
   - **Mac coders.** At most 4 coders on the Mac for its 3 build slots.
   - **Landing first.** The API 3 landing has the build slots to itself: `cslot` holds every other build while `wt/.slots/hold` exists. The file lists the paths allowed through.

@@ -5,6 +5,7 @@ Gate tool: `wt/bin/gate <dir> <target-name> '<nextest filter>|-' <crates...>` (b
 Landing worktrees on the Mac: kit `wt/land-cx`, EffectCraft `wt/land-ec`, `wt/land-ec2`. archbox has `wt/land-ec`.
 Remove `crates/ui-egui/tests/fixtures/modal-key-probe/Cargo.lock` (untracked, made by tests) before `craft-ext pin --check`.
 Disk: delete a lane's target dir when the lane moves on (the Mac disk filled once).
+Kit pins use the GitHub URL, so any kit commit a pin names must be on `github` too: `git push github origin/<branch>:refs/heads/<branch>` (run/api3-land, run/qw-stack, and `plugins` at every landing).
 
 ## Coders (send the next unit to the same thread)
 

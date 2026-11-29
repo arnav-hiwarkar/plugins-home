@@ -50,7 +50,7 @@ None yet: U-CI is building the gate. Until it lands, the old local gates apply.
 - 5: I1e 68fa41b78 (approved), `run/p1-palette-fix` 64487318d (approved; it holds QW-SCHEMAPRESET 12a7c9563), the 4c cleanup d78558e04 (approved, A), kit integ 85982bb (confkit and schemapreset, both approved). One re-pin commit, which also adds `apply_prop: None` in presets tests and drops the comment at palette panel.rs:58-59.
 
 ## Designs (architect, committed ff6bbed)
-This run: RP4-HISTORY (step 1 can start on `run/ecadapt-reg`), N-ARND (kit K1/K2 now; ec E1 after REG 6), P1-ENTRIES (10 M proof plugins; PE-CONTROLS, CAMRIG, EXPLODE, LIMB and TAO can start now) and DOC-TEXT. Next run: PROOF-APP, UI-SPLIT.
+All **next run** (owner, ~19:30: no new units this run): RP4-HISTORY (step 1 on top of REG), N-ARND (kit K1/K2 first; ec E1 after REG 6), P1-ENTRIES (10 M proof plugins: PE-CONTROLS, CAMRIG, EXPLODE, LIMB, TAO, MOTION, ECHO, PHYSICS, TEXT, DATA), DOC-TEXT, PROOF-APP, UI-SPLIT, and P1-RIG (`wip/p1-rig`). Queue order: READY.md "Next run queue" and NEXT-RUN.md.
 
 ## Disk
 `wt/.target` 118 GB (cap 50), about 70 GB free. INTEG keeps only `integ-ec` (30 GB) after U-CI lands. Other big ones: `ecadapt-4c` 26 GB (UI coder, live), `kit2-ec` 12 GB (Kit-2, live), `i1e-mac` 11 GB (P1 coder, live).
@@ -59,6 +59,6 @@ This run: RP4-HISTORY (step 1 can start on `run/ecadapt-reg`), N-ARND (kit K1/K2
 - Event-driven: update this file first on every event. No polling.
 - Assign in order: fixes for red or blocked work, critical path, unblockers, quick wins. At least 2 lanes always on critical-path features.
 - CI budget: at most 8 Tier-1 gates and 1 batch in flight. No Cargo.lock or toolchain changes mid-run.
-- Disk: wt/.target ≤50 GB and sccache ≤30 GB. Below 40 GB free, stop assigning. Delete only targets of lanes that reported done.
+- Disk: wt/.target ≤50 GB and sccache ≤30 GB. **Below 40 GB free, clean up landed lanes' targets before anything else** (owner), and stop assigning until it's freed. Delete only targets of lanes that reported done.
 - Kit commits that ec pins must be on github. zsh doesn't split words: put multi-arg shell in bash scripts (`scratchpad/land.sh`).
 - Remove `crates/ui-egui/tests/fixtures/modal-key-probe/Cargo.lock` before `craft-ext pin --check`.

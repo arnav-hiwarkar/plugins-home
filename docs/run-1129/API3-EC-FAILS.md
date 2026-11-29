@@ -1,0 +1,10 @@
+# EffectCraft api3-land ecf3c86e3: the 39 failures (Mac, no fail-fast, `wt/api3-ec-nff.log`)
+
+645 run, 606 passed, 39 failed. Grouped by cause:
+
+1. `native-lanes-probe` fixture does not compile (API 2 `Cx.comp_time/span/comp_duration`), 7 tests through `support/build_plugin.rs:18`: render::cx_at_on_a_200_percent_layer…, render::a_failing_layout…, render::a_failing_effect_instance…, reference::every_stored_frame…, reference::every_reference_plugin_installs…, panels::a_headless_plugin_run…, panels::a_held_panel_call…, panels::a_command_that_edits_twice…, panels::a_command_makes_no_later_edit… → port the fixture to TimeCx.
+2. DOC-P not merged at ecf3c86e3: cookbook does not compile (2), curves `plugin.json` asks api 2 (`reference.rs:82`). Already fixed in API3-INT's local head.
+3. Forge: 12 `forge::*` tests, `prop.set: BadParams "can't use 1 for a string property"` (`forge.rs:213`). The test sets a choice param by number; P1e made choices go by id, so the test must set the choice id.
+4. Lumen: 10 `lumen::*` tests at `lumen.rs:68`: "Lumen Glow as built before host kernels loads: unknown variant `popup`". The stored pre-kernel build is an API 2 build. Under owner decision 2 (one break), it must be refused with the API 2 message rather than fail parsing. Either restore it as an API 3 stored build or change the test to expect the refusal. Do not delete it (RULES 31).
+5. Glide and pulse (`reference.rs:306, 346, 398, 429, 473`): "Select two or more neighbouring keyframes" and pulse "missing field `comp`". The app's selection and audio replies do not match the API 3 plugin side. Check against motion-keys and the DocHost the app has now.
+6. ui-egui (5): `plugin_view::glide_tests::glides_panel_follows…`, `plugin_view::frame_tests::a_plugin_frame_of_a_missing_comp…` (`panel_tests.rs:29`, "47 plugin items, rows []"), `plugin_tools::tests::a_plugin_form_returns…` (`tests.rs:635`, form values as `Object{label, mode, …}`), `plugin_tools::tests::a_plugin_button_is_found…`, `plugin_tools::tests::a_control_row_of_a_plugin_built_against_the_sdk_before_row_events…`.

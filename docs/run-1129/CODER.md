@@ -66,3 +66,4 @@ report. Never land or report a WIP state as done.
 - After the API 3 break, branch new work from `run/integ` (kit or EffectCraft), not from another coder's branch.
 - Units are about an hour each. Split a big unit into steps that each gate and push.
 - Send one 2-line report per push (branch and head, then the gate result), and nothing in between.
+- `cslot` builds with `CARGO_INCREMENTAL=0` (from ~16:45). Incremental caches filled the Mac disk twice. sccache caches the crates instead, so only a crate you changed recompiles.

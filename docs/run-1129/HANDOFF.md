@@ -1,7 +1,8 @@
 # run-1129 handoff
 
 **Where things stand.**
-- **Heads on `plugins`:** kit 68bd8c3, EffectCraft 1b50c8b93 (S-ECADAPT-REG and the CLI progress fix, landing log 38), launcher 7aea240. EffectCraft, its plugins and the launcher pin kit 85982bb (landing log 36). 68bd8c3 adds only CI files (log 37).
+- **Heads on `plugins`:** kit 68bd8c3, EffectCraft fd39adc29 (S-ECADAPT-REG and the CLI progress fix, landing log 38, plus the CI apt fix, log 39), launcher 2be53f1.
+- **CI:** `run-gate.yml` gates every `run/**`, `integ/**` and `plugins` push on GitHub. EffectCraft Tier 2 is red only on the 2 pre-existing cryptomatte tests until QW-CRYPTO (next run). EffectCraft, its plugins and the launcher pin kit 85982bb (landing log 36). 68bd8c3 adds only CI files (log 37).
 - **39 of 39 units landed.** Plugin API 3 is the only API: an api 2 plugin is refused with rebuild advice (D-API3 §8).
 - **Never run this run:** the windowed app. ORCH-SYSTEM §6 keeps it out of runs, so every in-app proof (RULES 21) is still owed; see section 2.
 - **Known pre-existing failures,** not plugin code (board, Blockers):

@@ -25,7 +25,7 @@ Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff
 
 **Decisions to confirm.** See the board's "Decisions made for the owner" section.
 
-**Pins.** EffectCraft, its plugins and the launcher pin kit 85982bb. Kit `plugins` head is 68bd8c3 (85982bb plus CI files only). EffectCraft `plugins` 1b50c8b93, launcher 7aea240.
+**Pins.** EffectCraft, its plugins and the launcher pin kit 85982bb. Kit `plugins` head is 68bd8c3 (85982bb plus CI files only). EffectCraft `plugins` fd39adc29 (1b50c8b93 + the CI apt fix), launcher 2be53f1.
 
 ---
 

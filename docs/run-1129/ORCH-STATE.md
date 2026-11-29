@@ -29,6 +29,7 @@ Coders still to add when READY.md has ≥2 briefs per idle coder: 1 feature (Opu
 - N-CATe **approved** (B). QW-CONFKIT **approved** (A). REG steps 1-4 **approved** (B); for step 6, key the GPU cache by a unique registry id plus build digest, not the address.
 - P1-PALETTE + QW-PRESETVALUES: **blocked** by B (text presets go to `anim.applyBuiltinPreset`; also fix the `recent.json` refusal). Fix: UI coder after 4c-fix.
 - QW-SCHEMAPRESET **approved** (B). It adds a public `CatalogueItem.apply_prop`, which breaks ec struct literals, so it pairs with the palette fix's re-pin. REG 5b **approved** (B); in 5c, key the menu cache by registry id plus generation.
+- QW-SCHEMAPRESET ec half 12a7c9563 **approved** (B). INTEG re-pins to kit integ 85982bb (confkit + schemapreset), with `apply_prop: None` in `plugins/presets/src/tests.rs:46`.
 - Both reviewers found no agent-directed text in any reviewed diff or commit, and now block on it.
 - Queue for B: the palette fix, REG 5 and 5c. For A: the S-ECADAPT and I1e fix diffs, then U-CI.
 - SAVEDID-K: owner decision asked (slash saved ids); waiting.

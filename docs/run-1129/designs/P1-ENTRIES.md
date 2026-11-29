@@ -29,3 +29,5 @@ to the existing text command; keys hold `Text` values. Tests: `a_text_layers_sou
 PE-PHYSICS. After DOC-TEXT: PE-TEXT, PE-DATA. Lanes: plugin units suit any coder (one crate each, no app build);
 DOC-TEXT is an ec engine unit. Each plugin touches only its own folder plus one `plugins/README.md` section. The
 in-app proofs stay owed for the next run.
+
+**Expressions on shape props (answer to the planner, for the next run).** A plugin never builds an app path. In kit DOC-SHAPEEXPR (after QW-FAKECOLOR), `shape-group`/`-path`/`-fill`/`-stroke` may parent an `expression` whose `prop` is one of that kind's own animatable props, and `check_edit` enforces it. `FakeDoc` also refuses a layer-owned expression on a prop its schema lacks. EffectCraft DOC-SHAPEEXPR-E (`docs/edit.rs`, after DOC-TEXT) resolves the shape node to its path with the lookup `Set` already uses. PE-LIMB and PE-CONTROLS need only the kit half.

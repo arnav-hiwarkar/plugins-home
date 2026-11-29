@@ -26,7 +26,9 @@ Coders still to add when READY.md has ≥2 briefs per idle coder: 1 feature (Opu
 ## In review
 - S-ECADAPT: **blocked** by A (3 findings in 4c: plugin panels cross the JSON/control boundary as `plugin-slot:N`). Fix: UI coder on `run/ecadapt-4c-fix`, which P1 merges. Left, not blocking: `Tool::Plugin(SlotId)`. The controls fix 2f051d44f looks right.
 - I1e: **blocked** by A (Time and timer posts queue without bound; a right-click picks an unselected layer; a stray `Cargo.lock`). Fix: P1 coder on `run/I1e`. S-ECCONF **approved**.
-- With B: N-CATe, palette with QW-PRESETVALUES, REG 1-4. Next for A: QW-CONFKIT, then the re-reviews, then U-CI.
+- N-CATe **approved** (B). QW-CONFKIT **approved** (A). REG steps 1-4 **approved** (B); for step 6, key the GPU cache by a unique registry id plus build digest, not the address.
+- P1-PALETTE + QW-PRESETVALUES: **blocked** by B (text presets go to `anim.applyBuiltinPreset`; also fix the `recent.json` refusal). Fix: UI coder after 4c-fix.
+- Queue for B: QW-SCHEMAPRESET, the palette fix, REG 5, 5b, 5c. For A: the S-ECADAPT and I1e fix diffs, then U-CI.
 - SAVEDID-K: owner decision asked (slash saved ids); waiting.
 
 ## In CI

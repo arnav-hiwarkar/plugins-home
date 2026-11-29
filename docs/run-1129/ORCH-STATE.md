@@ -8,17 +8,23 @@ Disk: delete a lane's target dir when the lane moves on (the Mac disk filled onc
 
 ## Coders (send the next unit to the same thread)
 
-| Lane | Where | Thread id | Now |
+Owner at ~12:00: archbox is slow, so it keeps one coder (the Spine); the Mac runs 5 coders behind the 3 build slots of RULES 19. Free disk as lanes move on.
+
+| Lane | Where | Thread id | Now, then |
 |---|---|---|---|
-| API3-INT (Opus) | Mac local | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A9167b46f-4389-49e5-8210-070e57425a98` | final merges: kit motion-keys, testhost-scene, qw-fetch; ec DOC-P 693d34a8c, plugins (BENCH-RS), re-pin |
-| UI coder (Fable) | Mac local | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A3c5029e7-6e15-448a-9fe7-a0b587c923db` | S-DOCe landing prep: merge api3-land into `wip/sdoce` |
-| Kit-2 (Sonnet) | Mac local | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A0128ec6b-5ff5-4c18-9c88-caa3b1b25c2e` | LAUNCH-PIN-2 on launcher `run/launch-pin-2` (QW-FETCH 7ae79dd done) |
-| Planner (Opus, design) | Mac local | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Aec57cd03-c991-4926-bb73-bbe51ab3ffee` | available for design questions |
-| Spine (Fable) | archbox env `45dda522-94a5-416b-b4d9-3a185100979a` | `mcp:launch:6f5cbc0820e64cb7ca090dcfb1daea0e19e74b1fadc892be646bab189dda35a2` | S-ECADAPT on ec `wip/ecadapt`, then I1e |
-| Render (Fable) | archbox | `mcp:launch:ef4050e2ff61c804ef85eff715288d38f096bf3bbf71fdad4319600fc38f0ff2` | the two `check` crates on ec `run/check-crates` from api3-land |
-| A4 (Sonnet) | archbox | `mcp:launch:9750f94fd66b5d1af33d497a3785ade272b0e516c0f30ce9965dfde45c4351e7` | VERIFY-13 done (10/13, the 3 need DOC-P); VERIFY-13b on the final head |
+| API3-INT (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A9167b46f-4389-49e5-8210-070e57425a98` | ec api3-land: merge S-DOCe, Invoke.keys fill (glide), E7 gate, merge `run/api3-fix-ui` |
+| UI coder (Fable) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A3c5029e7-6e15-448a-9fe7-a0b587c923db` | group 6 ui-egui fix on `run/api3-fix-ui`; then N-DOC2e, N-CATe (after S-ECADAPT) |
+| Kit-2 (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A0128ec6b-5ff5-4c18-9c88-caa3b1b25c2e` | QW-HELPERENV/ENABLE/PINCHECK/STORECORRUPT pushed; P1-PRESETS, P1-ORGANISER, then P1-RIG after I1e |
+| P1 Mac (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Ab362a74d-ae3b-42b2-9c35-c2ae9a4339b5` | P1-STROKE, P1-PARTICLES; then P1-PALETTE after I1e and N-CATe |
+| QW-B (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3A2dff8646-aa49-42a4-bdb1-cddd074b2365` | QW-MISPLACED, TIMELIMIT, STAGING, WGPUSTOP, LAUNCHTZ |
+| Planner (Opus, design) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Aec57cd03-c991-4926-bb73-bbe51ab3ffee` | idle; design questions |
+| Spine (Fable) | archbox env `45dda522-94a5-416b-b4d9-3a185100979a` | `mcp:launch:6f5cbc0820e64cb7ca090dcfb1daea0e19e74b1fadc892be646bab189dda35a2` | S-ECADAPT, then I1e (on the Invoke.keys slice) |
+| Render | archbox | `mcp:launch:ef4050e2ff61c804ef85eff715288d38f096bf3bbf71fdad4319600fc38f0ff2` | closing: push `run/check-crates`, clean up |
+| A4 | archbox | `mcp:launch:9750f94fd66b5d1af33d497a3785ade272b0e516c0f30ce9965dfde45c4351e7` | closed (QW-CURVESPRUNE 6f0da2d8f pushed) |
 
 Send with `t3_thread_send` (`environmentId` for archbox). `mode: steer` only reaches a running turn; otherwise `auto`/`queue`.
+
+Waiting to land after the break (gate each on the merged tree): kit `run/qw-helperenv` 5929bb4, `run/qw-enable` e6d8de4, `run/qw-pincheck` 882666e, `run/qw-storecorrupt` 0701721 (on qw-enable); launcher `run/launch-pin-2` 34ee2c7 (re-pin to the final kit); ec `run/qw-curvesprune` 6f0da2d8f, `run/check-crates`.
 
 ## Landing next
 

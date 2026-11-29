@@ -4,7 +4,7 @@ System: [ORCH-SYSTEM.md](ORCH-SYSTEM.md) (owner, ~18:10; wins over RULES/CODER).
 
 **Owner, ~19:30: the run ends at 39/39 plus one green final batch.** No new units and no new coders. Then write the handoff (what a plugin author can do today, proofs owed, store publishing).
 
-**Landed: 36 of 39 units.** Left: 31 S-ECADAPT (in part; needs REG + S-ECCONF), 36 I1e, 38 N-CATe ec half.
+**Landed: 37 of 39 units** (batch 4, ec cf4c223e0). Left: 31 S-ECADAPT (in part; needs REG + S-ECCONF), 36 I1e, 38 N-CATe ec half.
 `plugins`: kit c96d3b9, ec 7b7776ea4, launcher aed9396 (on origin and github). Known red on ec `plugins`: the 2 cryptomatte GPU upload tests, which already failed at the run's start (b4db6c323).
 
 ## Team (Mac: 10 agent processes of 14; coders 5 of 8; cslot 3 builds)

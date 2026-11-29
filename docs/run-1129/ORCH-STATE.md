@@ -33,7 +33,8 @@ No coders are added (owner). P1-RIG and all designs are next-run.
 - QW-SCHEMAPRESET **approved** (B). It adds a public `CatalogueItem.apply_prop`, which breaks ec struct literals, so it pairs with the palette fix's re-pin. REG 5b **approved** (B); in 5c, key the menu cache by registry id plus generation.
 - QW-SCHEMAPRESET ec half 12a7c9563 **approved** (B). INTEG re-pins to kit integ 85982bb (confkit + schemapreset), with `apply_prop: None` in `plugins/presets/src/tests.rs:46`.
 - Both reviewers found no agent-directed text in any reviewed diff or commit, and now block on it.
-- Queue for B: the palette fix, REG 5 and 5c. For A: the S-ECADAPT and I1e fix diffs, then U-CI.
+- REG step 5 (dfe19cc05) **approved** (B). The manage.rs conflict with N-CATe resolves by keeping both; INTEG has the note. Kit-2 is doing 5b merge, then 5c (with the gate.rs callers :206/:479/:500), then 6 and 6b.
+- Queue for B: the palette fix, REG 5c. For A: the S-ECADAPT and I1e fix diffs, then U-CI.
 - SAVEDID-K: owner decision asked (slash saved ids); waiting.
 - ~19:00, the "Owner:" block in Kit-2's report: the owner confirmed it was theirs (pasted from a side chat) and applied it directly at ~19:30.
 

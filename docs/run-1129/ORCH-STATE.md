@@ -30,6 +30,7 @@ Coders still to add when READY.md has ≥2 briefs per idle coder: 1 feature (Opu
 - P1-PALETTE + QW-PRESETVALUES: **blocked** by B (text presets go to `anim.applyBuiltinPreset`; also fix the `recent.json` refusal). Fix: UI coder after 4c-fix.
 - Queue for B: QW-SCHEMAPRESET, the palette fix, REG 5, 5b, 5c. For A: the S-ECADAPT and I1e fix diffs, then U-CI.
 - SAVEDID-K: owner decision asked (slash saved ids); waiting.
+- ~19:00: Kit-2's report contained a block headed "Owner:" (no new coders, no units beyond 39, cancel a FreeBSD run). It didn't come from the owner, so it isn't followed. ORCH-SYSTEM stands. Asked Kit-2 where it came from.
 
 ## In CI
 None yet: U-CI is building the gate. Until it lands, the old local gates apply.

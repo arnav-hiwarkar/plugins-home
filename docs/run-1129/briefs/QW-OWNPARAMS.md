@@ -1,0 +1,5 @@
+# QW-OWNPARAMS (test host gap, rest of QW-FAKEDOC): a plugin's own effect params are in the test document's schema
+REPO kit. BASE `run/integ`, after QW-PLACEMENT. Mac.
+FILES `crates/plugin-host/src/testing.rs` (`TestPlugin::doc`, `set_doc`, the `TestHost` schema) and `testing/doc.rs`: when a `TestPlugin` hands a `FakeDoc` to its host, add every effect the plugin declares to the schema's `effect` kind with `Schema::add_props` (QW-FAKEDOC 67018f1), one prop per param with the param's type and range. One `fn effect_props(&EffectSpec) -> Vec<PropSpec>` in `plugin-sdk/src/doc_core/motion.rs` does the mapping, so an app's schema builder can use it too.
+TEST  `a_plugin_sets_its_own_effect_param_through_the_document_with_no_schema_setup` (Curves-like probe: `Set` on its own param passes `check_edit` and lands); `a_param_of_an_effect_the_plugin_does_not_own_is_still_refused`.
+GATE  plugin-sdk, plugin-host: check, clippy, fmt, nextest `doc_core|testing`. Report which P1 plugin tests can drop their hand-added props (do not change them).

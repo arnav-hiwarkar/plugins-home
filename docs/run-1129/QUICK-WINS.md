@@ -30,3 +30,20 @@ SDK-1..3, LA-1); EA-7, EA-26, RP-4 (they need `effects.rs` or `crates/plugin`); 
 4. Phase 0, "one kit revision everywhere": the launcher moves with LAUNCH-PIN-2 (Kit-2). "No duplicated kit code": EffectCraft's `common.wgsl` copy (EG-7) needs a unit, EG7-DEDUP, Render.
 5. Phase 1 exit (biggest), P1-PROOFS, Render + Kit-2: none of the six proof plugins exist (rig assistant, preset pack applier, stroke along masks, particle v2, project organiser and comp duplicator, command palette). The in-app proofs "rig in one undo step" and "deep comp duplicate is one undo step" need them. PROOF-22, A4: no audit yet of the 22 Phase 1 entries of ROADMAP §10 against their proofs.
 6. BUGS-SYNC, orchestrator: BUGS.md marks about 15 rows OPEN that tonight fixed; re-mark them so later triage is honest.
+
+## QUICK-WINS-3 (after the break, Kit-2 on the Mac)
+
+None of these touch `crates/plugin/**`, `engine/src/docs*`, `effects/src/dynamic.rs` or the S-ECADAPT handoff's files.
+Base kit `run/integ` 18457da (QW-B batches 1 and 2 merged); `plugins` once INTEG lands. Not repeated: QW-FAKEDOC,
+QW-NEWCLEAN, QW-LANESBUSY, QW-PRELUDE, QW-ST18IDS, QW-DATABAGHASH, QW-RP10, QW-LAUNCHTZ (already done). The held-panel timing flake
+(`panels::a_held_panel_call_…`) is in `crates/plugin/**`: it goes with S-ECADAPT step 5, not here.
+
+| # | Brief | Source | Crates | Note |
+|---|---|---|---|---|
+| 10 | QW-PARAMSAT | test host: `params_at` is constant, history always `Some(0)` | plugin-host | first of four on `testing.rs`, run in order |
+| 11 | QW-TESTAUDIO | test host: audio always refused | plugin-host | after 10 |
+| 12 | QW-PLACEMENT | test host: placement always `None` | plugin-host | after 11 |
+| 13 | QW-OWNPARAMS | Later: stock schema has no effect params (rest of QW-FAKEDOC) | plugin-sdk, plugin-host | after 12 |
+| 14 | QW-CHECKTYPED | `PluginError` cleanup: `check.rs` matches load-error text | cli, plugin-host | any time |
+| 15 | QW-MANAGERFETCH | ST-16: package fetch errors dropped | ext-manager | any time |
+| 16 | QW-PANICKIND | `PluginError` cleanup: panic found by log text | plugin-sdk, plugin-host | last (wire: one additive log level) |

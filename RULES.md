@@ -75,6 +75,11 @@ so; the change goes here with its date.
 
 These owner changes hold for run-1129 and end with it. Everything above still holds where these are silent.
 
+- **End of run (owner, ~19:30 on 2026-11-29).** The run ends at 39/39 plus one green final batch on `plugins`.
+  - **Finish:** the 39 units, the review fixes, the units already pushed (QW-SCHEMAPRESET, QW-CONFKIT, the S-ECADAPT-REG steps) and U-CI.
+  - **Stopped:** no new units, no new coders. The planner stops at the current list.
+  - **Next run's queue:** RP4-HISTORY, N-ARND, P1-ENTRIES, DOC-TEXT and P1-RIG.
+  - **After the final batch:** the handoff, covering what a plugin author can do today, the proofs owed, and what store publishing still needs.
 - **ORCH-SYSTEM (owner, ~18:10 on 2026-11-29).** [docs/run-1129/ORCH-SYSTEM.md](docs/run-1129/ORCH-SYSTEM.md) and [CI-GATE-PLAN.md](docs/run-1129/CI-GATE-PLAN.md) govern the rest of the run, and win where the lines below disagree.
   - **Lifted:** "Not this run: CI", "review passes" and "no standing planners".
   - **Commits:** code commits no longer carry `[skip ci]`; board and doc commits in the home repo still do.

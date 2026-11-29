@@ -43,7 +43,7 @@ No coders are added (owner). P1-RIG and all designs are next-run.
 - ~19:00, the "Owner:" block in Kit-2's report: the owner confirmed it was theirs (pasted from a side chat) and applied it directly at ~19:30.
 
 ## In CI
-None yet: U-CI is building the gate. Until it lands, the old local gates apply.
+**U-CI landed** (landing log 37): kit 68bd8c3, ec 9fb4d628e, launcher 7aea240. Coding lanes now push `run/<id>` to github and the Tier 1 gate runs there. Cold times: kit 13, ec 21, launcher 14.5 min. Warm times come from the U-CI coder's `run/ci-probe` after plugins' first cache-saving run.
 
 ## Batches
 - 4: ec `run/integ` c4da20c86 (S-ECADAPT with the controls fix, N-CATe, FIX-CLI-TASK, the new plugins head), pinned to kit c96d3b9. **Full gate green:** 5366/5368 (the 2 known cryptomatte) and all 16 plugin crates. Still owed: the 4c-fix merge, the ui-egui and panels rerun, and A's approval.

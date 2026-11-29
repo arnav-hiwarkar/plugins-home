@@ -1,8 +1,8 @@
-# Status (2026-11-29, run-1129 in progress)
+# Status (2026-11-29, run-1129 complete: 39 of 39)
 
 Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff; the board has every detail.
 
-**Landed (38 of 39 units).** INTEG batch 5 (kit 85982bb, ec 5a7133c0e, launcher d6c1524) landed I1e with S-ECCONF. INTEG batch 4 (ec cf4c223e0) landed S-ECADAPT 1-4d and N-CATe, completing unit 38. INTEG batch 2 (kit 9698684, ec bbb590395, launcher b4bcfb2) landed N-DOC2e, completing unit 37.
+**Landed (39 of 39 units).** The final batch (ec `plugins` 1b50c8b93) landed S-ECADAPT-REG, completing unit 31. Handoff: [docs/run-1129/HANDOFF.md](docs/run-1129/HANDOFF.md). INTEG batch 5 (kit 85982bb, ec 5a7133c0e, launcher d6c1524) landed I1e with S-ECCONF. INTEG batch 4 (ec cf4c223e0) landed S-ECADAPT 1-4d and N-CATe, completing unit 38. INTEG batch 2 (kit 9698684, ec bbb590395, launcher b4bcfb2) landed N-DOC2e, completing unit 37.
 - **API 3 break, ~13:50.** Kit `plugins` 60571ca, EffectCraft `plugins` a3c02a3b5 (landing log 30), on Forgejo and GitHub.
   - Kit: API 3 wire and hosts, H1 hooks, S-ADAPT 2, S-DOC 2 (DOC-CORE, motion keys), I1, the N-DOC2/N-CAT kit halves, N-FILEP, conformance suite, templates, test-host scene, QW-FETCH.
   - EffectCraft: API3-E with H1e, S-DOCe (document API), two I1e slices (`Invoke.keys`, selection events), the 13 plugins on API 3, DOC-P.
@@ -10,8 +10,7 @@ Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff
 - Before the break, on kit `plugins`: F1, F2, C1, B1, RT48, K9, F6K, F6K-2, U4-K, U7-K, U12-K, S-ADAPT 1, S-DOC 1, and the fixes QW-INPLACE, QW-PACK, QW-PINFIX, ST-20/ST-18/CLI-2/SDK-17.
 - Before the break, on EffectCraft `plugins`: F5a, E0, F3a, F4, F3bc, PINUP, U1-EC, U4-EC, U6, U7-EC, U9, U12-EC, U14, F6-E, M1e, F5b 1, F3d, BENCH-RS.
 
-**Left (1 unit):** 31 S-ECADAPT, waiting only on S-ECADAPT-REG steps 6 and 6b.
-- 31 S-ECADAPT: on the Mac, steps 1 to 4a done on `run/S-ECADAPT`; 4b to 5 next.
+**Left:** none of the 39. The next run's queue is `docs/run-1129/NEXT-RUN.md` and READY.md.
 
 **Landed in INTEG batch 1 (log 31):** the 14 kit quick wins, PINUP-2, QW-CURVESPRUNE, the check crates, EG7-DEDUP/REST, QW-RP10, P1-STROKE, P1-PARTICLES, P1-PRESETS, P1-ORGANISER, LAUNCH-PIN-2 and QW-LAUNCHTZ. **Earlier list (now landed or in batch 2):**
 - Kit quick wins: HELPERENV, ENABLE, STORECORRUPT, PINCHECK, MISPLACED, TIMELIMIT, STAGING, WGPUSTOP, FAKEDOC, PRELUDE, NEWCLEAN, ST18IDS, LANESBUSY.
@@ -26,7 +25,7 @@ Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff
 
 **Decisions to confirm.** See the board's "Decisions made for the owner" section.
 
-**Pins.** EffectCraft, its plugins and the launcher all pin kit 85982bb (kit `plugins` head), after INTEG batch 5 (landing log 36).
+**Pins.** EffectCraft, its plugins and the launcher pin kit 85982bb. Kit `plugins` head is 68bd8c3 (85982bb plus CI files only). EffectCraft `plugins` 1b50c8b93, launcher 7aea240.
 
 ---
 

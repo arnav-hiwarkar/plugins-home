@@ -28,7 +28,7 @@ Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff
 
 **Decisions to confirm.** See the board's "Decisions made for the owner" section.
 
-**Pins.** EffectCraft, its plugins and the launcher all pin kit 9698684 (kit `plugins` head), after INTEG batch 2 (landing log 32).
+**Pins.** EffectCraft, its plugins and the launcher all pin kit c96d3b9 (kit `plugins` head), after INTEG batch 3 (landing log 33).
 
 ---
 

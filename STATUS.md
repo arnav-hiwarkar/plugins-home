@@ -2,7 +2,7 @@
 
 Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff; the board has every detail.
 
-**Landed (35 of 39 units).**
+**Landed (36 of 39 units).** INTEG batch 2 (kit 9698684, ec bbb590395, launcher b4bcfb2) landed N-DOC2e, completing unit 37.
 - **API 3 break, ~13:50.** Kit `plugins` 60571ca, EffectCraft `plugins` a3c02a3b5 (landing log 30), on Forgejo and GitHub.
   - Kit: API 3 wire and hosts, H1 hooks, S-ADAPT 2, S-DOC 2 (DOC-CORE, motion keys), I1, the N-DOC2/N-CAT kit halves, N-FILEP, conformance suite, templates, test-host scene, QW-FETCH.
   - EffectCraft: API3-E with H1e, S-DOCe (document API), two I1e slices (`Invoke.keys`, selection events), the 13 plugins on API 3, DOC-P.
@@ -10,10 +10,9 @@ Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff
 - Before the break, on kit `plugins`: F1, F2, C1, B1, RT48, K9, F6K, F6K-2, U4-K, U7-K, U12-K, S-ADAPT 1, S-DOC 1, and the fixes QW-INPLACE, QW-PACK, QW-PINFIX, ST-20/ST-18/CLI-2/SDK-17.
 - Before the break, on EffectCraft `plugins`: F5a, E0, F3a, F4, F3bc, PINUP, U1-EC, U4-EC, U6, U7-EC, U9, U12-EC, U14, F6-E, M1e, F5b 1, F3d, BENCH-RS.
 
-**Left (4 units).**
+**Left (3 units).**
 - 31 S-ECADAPT: on the Mac, steps 1 to 4a done on `run/S-ECADAPT`; 4b to 5 next.
 - 36 I1e: after S-ECADAPT.
-- 37 ec half N-DOC2e: written, being built.
 - 38 ec half N-CATe: after S-ECADAPT.
 
 **Landed in INTEG batch 1 (log 31):** the 14 kit quick wins, PINUP-2, QW-CURVESPRUNE, the check crates, EG7-DEDUP/REST, QW-RP10, P1-STROKE, P1-PARTICLES, P1-PRESETS, P1-ORGANISER, LAUNCH-PIN-2 and QW-LAUNCHTZ. **Earlier list (now landed or in batch 2):**
@@ -29,7 +28,7 @@ Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff
 
 **Decisions to confirm.** See the board's "Decisions made for the owner" section.
 
-**Pins.** EffectCraft, its plugins and the launcher all pin kit 18457da (kit `plugins` head), after INTEG batch 1 (landing log 31).
+**Pins.** EffectCraft, its plugins and the launcher all pin kit 9698684 (kit `plugins` head), after INTEG batch 2 (landing log 32).
 
 ---
 

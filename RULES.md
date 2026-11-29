@@ -82,6 +82,14 @@ These owner changes hold for run-1129 and end with it. Everything above still ho
   `-j 3`), so extra coders write code while they wait for a build slot. Free disk as work moves on: delete a lane's
   target dir and its worktree once its head is pushed and landed or parked, and remove cargo git checkouts that no
   pin uses.
+- **Throughput (owner, ~13:30 on 2026-11-29).**
+  - **Mac coders.** At most 4 coders on the Mac for its 3 build slots.
+  - **Landing first.** The API 3 landing has the build slots to itself: `cslot` holds every other build while `wt/.slots/hold` exists. The file lists the paths allowed through.
+  - **Gates.** Every gate runs with no fail-fast. sccache is on for all Mac builds, and gates of nearby heads share a target dir.
+  - **One combined branch.** After API 3, the integrator keeps one combined branch, `run/integ` in the kit and in EffectCraft. It merges each pushed unit and gates the whole tree about every hour. A red batch is split in half to find the cause. New work branches from `run/integ`, and `plugins` moves only from a green `run/integ`.
+  - **Machines.** S-ECADAPT, I1e and N-CATe run on the Mac. archbox takes plugin crates and verification.
+  - **Unit size.** Units should be about an hour of coding. Big units are split into steps that each land.
+  - **Reports.** Coders send one 2-line report per push, and nothing in between.
 - **RULES 7, 21.** A unit lands when the merged tree passes these on every crate it touched:
   `cargo check -p <crate> --all-targets`, `cargo clippy -p <crate> --all-targets -- -D warnings`,
   `cargo fmt --all --check`, and `cargo nextest run -p <crate> <filter>` for the unit's named tests and the tests of

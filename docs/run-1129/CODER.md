@@ -60,3 +60,9 @@ report. Never land or report a WIP state as done.
 - Push `run/<unit>` to `origin` (Forgejo) when the gate passes: `git push -u origin run/<unit>`.
 - Report in 8 lines or fewer: branch and head sha, what changed, files, gate results (the commands and pass/fail),
   what is left, anything you guessed.
+
+## Throughput (owner, ~13:30)
+- Gates run with no fail-fast: `nextest --no-fail-fast`, or `wt/bin/gate`, which does it. `cslot` adds sccache and may hold your build while a landing gate runs. Keep writing code while it waits.
+- After the API 3 break, branch new work from `run/integ` (kit or EffectCraft), not from another coder's branch.
+- Units are about an hour each. Split a big unit into steps that each gate and push.
+- Send one 2-line report per push (branch and head, then the gate result), and nothing in between.

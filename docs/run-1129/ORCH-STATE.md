@@ -43,7 +43,7 @@ No coders are added (owner). P1-RIG and all designs are next-run.
 None yet: U-CI is building the gate. Until it lands, the old local gates apply.
 
 ## Batches
-- 4: ec `run/integ` c4da20c86 (S-ECADAPT 2f051d44f with the controls fix, 6/6; N-CATe; FIX-CLI-TASK; the new plugins head), pinned to kit c96d3b9. Full gate running. Still owed: the 4c-fix merge, a ui-egui rerun, and A's approval of the fix diff.
+- 4: ec `run/integ` c4da20c86 (S-ECADAPT with the controls fix, N-CATe, FIX-CLI-TASK, the new plugins head), pinned to kit c96d3b9. **Full gate green:** 5366/5368 (the 2 known cryptomatte) and all 16 plugin crates. Still owed: the 4c-fix merge, the ui-egui and panels rerun, and A's approval.
 - 5: I1e (after its review fix and the QW-CONFKIT re-pin), palette (after B's fix), QW-CONFKIT kit ca7d1f81f (approved), QW-SCHEMAPRESET.
 
 ## Designs (architect, committed ff6bbed)

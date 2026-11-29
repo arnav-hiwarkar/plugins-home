@@ -1,8 +1,38 @@
-# Status (2026-11-29)
+# Status (2026-11-29, run-1129 in progress)
 
-Implementation is paused. The four reviews are written ([studies](docs/reference/studies/)) and their decisions are in
-[D-SUITE §2.11](docs/reference/designs/D-SUITE.md#211-decisions-forced-by-the-2026-11-29-survey). [The work queue](docs/NEXT-WORK.md)
-is now the implementation order: EffectCraft Phase 0 on API 2, with FilmCraft's host-side stages in parallel.
+Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff; the board has every detail.
+
+**Landed (22 of 39 units).**
+- Kit `plugins`: F1 81d94cf, F2 5045889, C1 307b3bb, B1 a8d9613, RT48 2ad7123, K9 9acc21c, F6K 470b4ca, F6K-2 c562077,
+  U4-K 9b344a9, U7-K aeaa093, U12-K 1101ee2, S-ADAPT part 1 0b87b0f, S-DOC part 1 35f639e, plus fixes QW-INPLACE,
+  QW-PACK, QW-PINFIX, BUG-ST-20/ST-18/CLI-2/SDK-17.
+- EffectCraft `plugins` 218920984: F5a, E0 (upstream 3137db1ed, video helper kept), F3a, F4 (13 plugins on the kit SDK),
+  F3bc (kit `Lifecycle`, `AppQueue`/`Lanes`), PINUP (C1e, B1e, K9-EC), U1-EC, U4-EC, U6, U7-EC, U9, U12-EC, U14, F6-E,
+  M1e, RP-6 part.
+- Launcher `plugins` 6166e8a: on the kit by rev, manager `Runner`.
+- Docs: S-SPIKE answers, D-API3 freeze.
+
+**On wip, not landed (lands as one API 3 break).** Kit `wip/api3` (API 3, H1, S-ADAPT 2, S-DOC 2, I1, N-DOC2, N-CAT,
+N-FILEP kit halves; all kit crates green), kit `wip/sconf` (conformance suite), EffectCraft `wip/api3-ec` (API3-E with
+H1e; P1e, file params, mask policy in progress), EffectCraft `wip/api3-plugins` (13 plugins on API 3, in progress).
+Kit `wip/SAVEDID` parked (live effect ids stay dotted).
+
+**In flight.** F3d (GPU on `craft-plugin-wgpu`, last step), F5b (EA-13).
+
+**Blocked.** S-ECADAPT, S-DOCe, DOC-P, I1e and the N-* EffectCraft halves wait on the API 3 landing.
+
+**Proofs owed (in-app, RULES 21).**
+- [ ] F7: install and render all 13 packaged plugins in the windowed app; plugin versus built-in benchmark.
+- [ ] Each landed EffectCraft unit's in-app step: lifecycle and store window (F3bc, U12-EC), panels and forms with the
+      keyboard (U1-EC, U4-EC, U9), overlays at half preview (U6), theme sizes (U7-EC), masks on a curved mask (M1e),
+      Time Warp on a 200 % layer (C1e), export and save hooks on every writer (F5a).
+- [ ] Bench scripts calling removed xtask commands (`bench-app.sh`, `bench-projects.sh`, `bench-start.sh`, `retro/bench.sh`).
+
+**Decisions to confirm.** See the board's "Decisions made for the owner" section.
+
+**Pins.** EffectCraft and its 13 plugins: kit c562077. Launcher: kit 0b87b0f. Kit `plugins` head: d209cf2.
+
+---
 
 ## What the system does today (on `plugins`, used by EffectCraft)
 

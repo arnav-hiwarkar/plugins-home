@@ -52,6 +52,11 @@ No coders are added (owner). P1-RIG and all designs are next-run.
 ## Designs (architect, committed ff6bbed)
 All **next run** (owner, ~19:30: no new units this run): RP4-HISTORY (step 1 on top of REG), N-ARND (kit K1/K2 first; ec E1 after REG 6), P1-ENTRIES (10 M proof plugins: PE-CONTROLS, CAMRIG, EXPLODE, LIMB, TAO, MOTION, ECHO, PHYSICS, TEXT, DATA), DOC-TEXT, PROOF-APP, UI-SPLIT, and P1-RIG (`wip/p1-rig`). Queue order: READY.md "Next run queue" and NEXT-RUN.md.
 
+## U-CI follow-up
+- `run/ci-apt`: ec 4f250883b, launcher 7d1850f. It replaces the broken apt cache action (no `apt-get update`, so it saved an empty cache) with plain apt plus fonts-noto-cjk. CI: ec 46278582789, launcher 46278595848. Review: A. It lands as its own unit, a fix to U-CI. Then rerun `integ/6` on GitHub to record green (blocks nothing).
+- `run/ci-probe` (kit 1a0f2d6, ec fceb3d716): warm-time measurement only, never lands.
+- Caches saved on plugins: ec lint 0.9, test 1.5, test-ui 1.5 GB; kit 0.9 and 0.3 GB.
+
 ## Disk
 `wt/.target` 118 GB (cap 50), about 70 GB free. INTEG keeps only `integ-ec` (30 GB) after U-CI lands. Other big ones: `ecadapt-4c` 26 GB (UI coder, live), `kit2-ec` 12 GB (Kit-2, live), `i1e-mac` 11 GB (P1 coder, live).
 

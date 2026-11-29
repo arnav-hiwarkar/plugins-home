@@ -16,7 +16,7 @@ Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff
 - 37 ec half N-DOC2e: written, being built.
 - 38 ec half N-CATe: after S-ECADAPT.
 
-**Pushed, landing in batches through `run/integ`.**
+**Landed in INTEG batch 1 (log 31):** the 14 kit quick wins, PINUP-2, QW-CURVESPRUNE, the check crates, EG7-DEDUP/REST, QW-RP10, P1-STROKE, P1-PARTICLES, P1-PRESETS, P1-ORGANISER, LAUNCH-PIN-2 and QW-LAUNCHTZ. **Earlier list (now landed or in batch 2):**
 - Kit quick wins: HELPERENV, ENABLE, STORECORRUPT, PINCHECK, MISPLACED, TIMELIMIT, STAGING, WGPUSTOP, FAKEDOC, PRELUDE, NEWCLEAN, ST18IDS, LANESBUSY.
 - EffectCraft: PINUP-2, QW-CURVESPRUNE, check crates, EG7-DEDUP/REST, QW-RP10, and the Phase 1 proof plugins P1-STROKE, P1-PARTICLES, P1-PRESETS, P1-ORGANISER.
 - Launcher: LAUNCH-PIN-2, QW-LAUNCHTZ.
@@ -29,7 +29,7 @@ Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff
 
 **Decisions to confirm.** See the board's "Decisions made for the owner" section.
 
-**Pins.** EffectCraft and its 13 plugins: kit 60571ca. Launcher: kit 0b87b0f (LAUNCH-PIN-2 moves it). Kit `plugins` head: 60571ca.
+**Pins.** EffectCraft, its plugins and the launcher all pin kit 18457da (kit `plugins` head), after INTEG batch 1 (landing log 31).
 
 ---
 

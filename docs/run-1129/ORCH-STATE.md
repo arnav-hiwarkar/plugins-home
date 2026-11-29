@@ -11,7 +11,7 @@ Disk: delete a lane's target dir when the lane moves on (the Mac disk filled onc
 | Lane | Where | Thread id | Now |
 |---|---|---|---|
 | API3-INT (Opus) | Mac local | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A9167b46f-4389-49e5-8210-070e57425a98` | builds kit and ec `run/api3-land` |
-| UI coder (Fable) | Mac local | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A3c5029e7-6e15-448a-9fe7-a0b587c923db` | S-DOCe on ec `wip/sdoce` |
+| UI coder (Fable) | Mac local | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A3c5029e7-6e15-448a-9fe7-a0b587c923db` | idle (S-DOCe done 76de98e8d) |
 | Kit-2 (Sonnet) | Mac local | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A0128ec6b-5ff5-4c18-9c88-caa3b1b25c2e` | QW-FETCH (kit clippy on archbox's toolchain) |
 | Planner (Opus, design) | Mac local | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Aec57cd03-c991-4926-bb73-bbe51ab3ffee` | available for design questions |
 | Spine (Fable) | archbox env `45dda522-94a5-416b-b4d9-3a185100979a` | `mcp:launch:6f5cbc0820e64cb7ca090dcfb1daea0e19e74b1fadc892be646bab189dda35a2` | S-ECADAPT on ec `wip/ecadapt`, then I1e |

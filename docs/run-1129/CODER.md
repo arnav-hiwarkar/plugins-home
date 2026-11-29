@@ -13,8 +13,8 @@ gate wins. You are a coder: do the work yourself and start no subagents.
 - Branch `run/<unit>` from `origin/plugins`, in its own worktree: `git -C ~/Projects/plugins/<repo> worktree add
   ~/Projects/plugins/wt/<unit>[-<repo>] -b run/<unit> origin/plugins`. Never commit on `plugins` or `main`. The
   orchestrator is the only writer there and does every merge.
-- Target dir: `export CARGO_TARGET_DIR=~/Projects/plugins/wt/.target/<lane>-<repo>` (your brief names the lane). It is
-  shared by the units of one lane, which run one after another.
+- Target dir: `export CARGO_TARGET_DIR=~/Projects/plugins/wt/.target/<lane>-<repo>` (your brief names the lane). **One target
+  dir per worktree** (owner rule). For the next unit of a lane, switch branches inside the same worktree (`git switch -c run/<next> <base>`) so the target stays warm and is rebuilt correctly. Never point two worktrees at one target dir: a gate there can report the other worktree's build (Kit-2, 14:30).
 - **Every cargo command goes through `~/Projects/plugins/wt/bin/cslot`**, for example `cslot cargo check -p <crate>
   --all-targets`. It holds the machine's build cap and sets jobs and test threads. Never run bare `cargo`.
 - A command that runs over 15 minutes is wrong: stop it. No sleep or pgrep loops. No whole-workspace commands, release

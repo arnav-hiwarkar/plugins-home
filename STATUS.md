@@ -2,35 +2,34 @@
 
 Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff; the board has every detail.
 
-**Landed (22 of 39 units).**
-- Kit `plugins`: F1 81d94cf, F2 5045889, C1 307b3bb, B1 a8d9613, RT48 2ad7123, K9 9acc21c, F6K 470b4ca, F6K-2 c562077,
-  U4-K 9b344a9, U7-K aeaa093, U12-K 1101ee2, S-ADAPT part 1 0b87b0f, S-DOC part 1 35f639e, plus fixes QW-INPLACE,
-  QW-PACK, QW-PINFIX, BUG-ST-20/ST-18/CLI-2/SDK-17.
-- EffectCraft `plugins` 218920984: F5a, E0 (upstream 3137db1ed, video helper kept), F3a, F4 (13 plugins on the kit SDK),
-  F3bc (kit `Lifecycle`, `AppQueue`/`Lanes`), PINUP (C1e, B1e, K9-EC), U1-EC, U4-EC, U6, U7-EC, U9, U12-EC, U14, F6-E,
-  M1e, RP-6 part.
-- Launcher `plugins` 6166e8a: on the kit by rev, manager `Runner`.
-- Docs: S-SPIKE answers, D-API3 freeze.
+**Landed (35 of 39 units).**
+- **API 3 break, ~13:50.** Kit `plugins` 60571ca, EffectCraft `plugins` a3c02a3b5 (landing log 30), on Forgejo and GitHub.
+  - Kit: API 3 wire and hosts, H1 hooks, S-ADAPT 2, S-DOC 2 (DOC-CORE, motion keys), I1, the N-DOC2/N-CAT kit halves, N-FILEP, conformance suite, templates, test-host scene, QW-FETCH.
+  - EffectCraft: API3-E with H1e, S-DOCe (document API), two I1e slices (`Invoke.keys`, selection events), the 13 plugins on API 3, DOC-P.
+  - Gate: kit 669/669 plus the delta 476/476; EffectCraft 1191/1191 across 8 crates; xtask 68/68.
+- Before the break, on kit `plugins`: F1, F2, C1, B1, RT48, K9, F6K, F6K-2, U4-K, U7-K, U12-K, S-ADAPT 1, S-DOC 1, and the fixes QW-INPLACE, QW-PACK, QW-PINFIX, ST-20/ST-18/CLI-2/SDK-17.
+- Before the break, on EffectCraft `plugins`: F5a, E0, F3a, F4, F3bc, PINUP, U1-EC, U4-EC, U6, U7-EC, U9, U12-EC, U14, F6-E, M1e, F5b 1, F3d, BENCH-RS.
 
-**On wip, not landed (lands as one API 3 break).** Kit `wip/api3` (API 3, H1, S-ADAPT 2, S-DOC 2, I1, N-DOC2, N-CAT,
-N-FILEP kit halves; all kit crates green), kit `wip/sconf` (conformance suite), EffectCraft `wip/api3-ec` (API3-E with
-H1e; P1e, file params, mask policy in progress), EffectCraft `wip/api3-plugins` (13 plugins on API 3, in progress).
-Kit `wip/SAVEDID` parked (live effect ids stay dotted).
+**Left (4 units).**
+- 31 S-ECADAPT: on the Mac, steps 1 to 4a done on `run/S-ECADAPT`; 4b to 5 next.
+- 36 I1e: after S-ECADAPT.
+- 37 ec half N-DOC2e: written, being built.
+- 38 ec half N-CATe: after S-ECADAPT.
 
-**In flight.** F3d (GPU on `craft-plugin-wgpu`, last step), F5b (EA-13).
-
-**Blocked.** S-ECADAPT, S-DOCe, DOC-P, I1e and the N-* EffectCraft halves wait on the API 3 landing.
+**Pushed, landing in batches through `run/integ`.**
+- Kit quick wins: HELPERENV, ENABLE, STORECORRUPT, PINCHECK, MISPLACED, TIMELIMIT, STAGING, WGPUSTOP, FAKEDOC, PRELUDE, NEWCLEAN, ST18IDS, LANESBUSY.
+- EffectCraft: PINUP-2, QW-CURVESPRUNE, check crates, EG7-DEDUP/REST, QW-RP10, and the Phase 1 proof plugins P1-STROKE, P1-PARTICLES, P1-PRESETS, P1-ORGANISER.
+- Launcher: LAUNCH-PIN-2, QW-LAUNCHTZ.
+- P1-RIG and P1-PALETTE wait for I1e.
 
 **Proofs owed (in-app, RULES 21).**
-- [ ] F7: install and render all 13 packaged plugins in the windowed app; plugin versus built-in benchmark.
-- [ ] Each landed EffectCraft unit's in-app step: lifecycle and store window (F3bc, U12-EC), panels and forms with the
-      keyboard (U1-EC, U4-EC, U9), overlays at half preview (U6), theme sizes (U7-EC), masks on a curved mask (M1e),
-      Time Warp on a 200 % layer (C1e), export and save hooks on every writer (F5a).
-- [ ] Bench scripts calling removed xtask commands (`bench-app.sh`, `bench-projects.sh`, `bench-start.sh`, `retro/bench.sh`).
+- [ ] F7: install and render all 13 packaged plugins in the windowed app; the plugin versus built-in benchmark.
+- [ ] The in-app step of each landed EffectCraft unit: the lifecycle and store window, panels and forms by keyboard, overlays at half preview, theme sizes, masks on a curved mask, Time Warp on a 200 % layer, export and save hooks, and the glide panel following the selection.
+- [ ] The P1 proofs: a stroke along an animated mask, rig in one undo step, a deep comp duplicate in one undo step, particles with expressions (needs RP-4).
 
 **Decisions to confirm.** See the board's "Decisions made for the owner" section.
 
-**Pins.** EffectCraft and its 13 plugins: kit c562077. Launcher: kit 0b87b0f. Kit `plugins` head: d209cf2.
+**Pins.** EffectCraft and its 13 plugins: kit 60571ca. Launcher: kit 0b87b0f (LAUNCH-PIN-2 moves it). Kit `plugins` head: 60571ca.
 
 ---
 

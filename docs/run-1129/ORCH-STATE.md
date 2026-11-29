@@ -33,6 +33,9 @@ None yet: U-CI is building the gate. Until it lands, the old local gates apply.
 - 4: S-ECADAPT + N-CATe + FIX-CLI-TASK on ec `run/integ` (6b3d82495 or newer). Held until the controls regression is fixed and the reviews approve.
 - 5: I1e (e3eed16bd, re-pinning onto qw-confkit), palette (33c537955, plus SCHEMAPRESET), QW-CONFKIT kit ca7d1f81f.
 
+## Disk
+`wt/.target` 118 GB (cap 50), about 70 GB free. INTEG keeps only `integ-ec` (30 GB) after U-CI lands. Other big ones: `ecadapt-4c` 26 GB (UI coder, live), `kit2-ec` 12 GB (Kit-2, live), `i1e-mac` 11 GB (P1 coder, live).
+
 ## Rules to remember
 - Event-driven: update this file first on every event. No polling.
 - Assign in order: fixes for red or blocked work, critical path, unblockers, quick wins. At least 2 lanes always on critical-path features.

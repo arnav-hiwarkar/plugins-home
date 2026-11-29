@@ -36,8 +36,11 @@ Coders still to add when READY.md has ≥2 briefs per idle coder: 1 feature (Opu
 None yet: U-CI is building the gate. Until it lands, the old local gates apply.
 
 ## Batches
-- 4: S-ECADAPT + N-CATe + FIX-CLI-TASK on ec `run/integ` (6b3d82495 or newer). Held until the controls regression is fixed and the reviews approve.
-- 5: I1e (e3eed16bd, re-pinning onto qw-confkit), palette (33c537955, plus SCHEMAPRESET), QW-CONFKIT kit ca7d1f81f.
+- 4: ec `run/integ` c4da20c86 (S-ECADAPT 2f051d44f with the controls fix, 6/6; N-CATe; FIX-CLI-TASK; the new plugins head), pinned to kit c96d3b9. Full gate running. Still owed: the 4c-fix merge, a ui-egui rerun, and A's approval of the fix diff.
+- 5: I1e (after its review fix and the QW-CONFKIT re-pin), palette (after B's fix), QW-CONFKIT kit ca7d1f81f (approved), QW-SCHEMAPRESET.
+
+## Designs (architect, committed ff6bbed)
+This run: RP4-HISTORY (step 1 can start on `run/ecadapt-reg`), N-ARND (kit K1/K2 now; ec E1 after REG 6), P1-ENTRIES (10 M proof plugins; PE-CONTROLS, CAMRIG, EXPLODE, LIMB and TAO can start now) and DOC-TEXT. Next run: PROOF-APP, UI-SPLIT.
 
 ## Disk
 `wt/.target` 118 GB (cap 50), about 70 GB free. INTEG keeps only `integ-ec` (30 GB) after U-CI lands. Other big ones: `ecadapt-4c` 26 GB (UI coder, live), `kit2-ec` 12 GB (Kit-2, live), `i1e-mac` 11 GB (P1 coder, live).

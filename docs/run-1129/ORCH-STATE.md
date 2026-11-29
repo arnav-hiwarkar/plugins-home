@@ -47,7 +47,7 @@ None yet: U-CI is building the gate. Until it lands, the old local gates apply.
 
 ## Batches
 - 4: ec `run/integ` c4da20c86 (S-ECADAPT with the controls fix, N-CATe, FIX-CLI-TASK, the new plugins head), pinned to kit c96d3b9. **Full gate green:** 5366/5368 (the 2 known cryptomatte) and all 16 plugin crates. Still owed: the 4c-fix merge, the ui-egui and panels rerun, and A's approval.
-- 5: I1e 68fa41b78 (approved), `run/p1-palette-fix` 64487318d (approved; it holds QW-SCHEMAPRESET 12a7c9563), the 4c cleanup d78558e04 (A re-reviewing), kit integ 85982bb (confkit and schemapreset, both approved). One re-pin commit, which also adds `apply_prop: None` in presets tests and drops the comment at palette panel.rs:58-59.
+- 5: I1e 68fa41b78 (approved), `run/p1-palette-fix` 64487318d (approved; it holds QW-SCHEMAPRESET 12a7c9563), the 4c cleanup d78558e04 (approved, A), kit integ 85982bb (confkit and schemapreset, both approved). One re-pin commit, which also adds `apply_prop: None` in presets tests and drops the comment at palette panel.rs:58-59.
 
 ## Designs (architect, committed ff6bbed)
 This run: RP4-HISTORY (step 1 can start on `run/ecadapt-reg`), N-ARND (kit K1/K2 now; ec E1 after REG 6), P1-ENTRIES (10 M proof plugins; PE-CONTROLS, CAMRIG, EXPLODE, LIMB and TAO can start now) and DOC-TEXT. Next run: PROOF-APP, UI-SPLIT.

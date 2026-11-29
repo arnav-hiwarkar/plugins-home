@@ -53,7 +53,7 @@ No coders are added (owner). P1-RIG and all designs are next-run.
 All **next run** (owner, ~19:30: no new units this run): RP4-HISTORY (step 1 on top of REG), N-ARND (kit K1/K2 first; ec E1 after REG 6), P1-ENTRIES (10 M proof plugins: PE-CONTROLS, CAMRIG, EXPLODE, LIMB, TAO, MOTION, ECHO, PHYSICS, TEXT, DATA), DOC-TEXT, PROOF-APP, UI-SPLIT, and P1-RIG (`wip/p1-rig`). Queue order: READY.md "Next run queue" and NEXT-RUN.md.
 
 ## Final batch: stopped
-`integ/6` 3554359c3, Mac gate: 7844/7850, gpu 376/378, clippy and fmt clean. One failure outside the allowed 5: `effectcraft-cli::it cli::render_progress_reports_frames_on_a_piped_stderr`, which passed in batches 4 and 5. Reported to the owner. INTEG reruns it 5× on integ/6 and on plugins 9fb4d628e to classify it. Nothing lands until it's settled.
+`integ/6` 3554359c3, Mac gate: 7844/7850, gpu 376/378, clippy and fmt clean. One failure outside the allowed 5: `effectcraft-cli::it cli::render_progress_reports_frames_on_a_piped_stderr`, which passed in batches 4 and 5. Reported to the owner. It fails 2/5 on integ/6 and passes 5/5 on plugins. Cause: the CLI's `--progress` prints only after 250 ms, and REG's export takes 0.22 s. Fix with Kit-2: always print a final progress line. Then rerun the cli crate and the test 5×, then land. Nothing lands until then.
 
 ## U-CI follow-up
 - `run/ci-apt`: ec 4f250883b, launcher 7d1850f. It replaces the broken apt cache action (no `apt-get update`, so it saved an empty cache) with plain apt plus fonts-noto-cjk. CI: ec 46278582789, launcher 46278595848. Review: A. It lands as its own unit, a fix to U-CI. Then rerun `integ/6` on GitHub to record green (blocks nothing).

@@ -36,7 +36,7 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | RT-16 | S2 | Aux band-edge cold-run mismatch (pooled vs fresh) never reproduced | unverified (IMPROVE #11 todo) |
 | RT-17 | S5 | Reloading leaks a few KB of effect description strings per reload (`'static` registry refs) | unverified (issues.md; registry now partly in EC) |
 | RT-18 | S3 | `run_blocking` ending at deadline or stale bound leaves the call's thread running | OPEN (X3 follow-up, by design headless) |
-| RT-19 | S4 | Workers notify only the `Waker`; until EC passes a waker that also calls `AppQueue::notify`, a reply can wait 500 µs | OPEN until EC adopts forward.rs (X3 deviation 4) |
+| RT-19 | S4 | Workers notify only the `Waker`; until EC passes a waker that also calls `AppQueue::notify`, a reply can wait 500 µs | FIXED; F3bc: `AppQueue::notify` from the waker (`crates/plugin/src/panels.rs:358` `queue.notify()`), log 25 (run-1129) |
 | RT-20 | S3 | Loop-cap set in `craft-plugin-wgpu` is a process `static` | OPEN (X5b deviation 8, behaviour kept) |
 | RT-21 | S3 | Map kernel: GPU lowering treats Map as pass-through until P2; `Sample` must lower as `floor(p + 0.5 + r.xy)` | WIP:map (Map not on `plugins`; b22699a lowering plus unchecked WIP 784d03c) |
 
@@ -44,9 +44,9 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 
 | ID | Sev | Problem | Status |
 |---|---|---|---|
-| SDK-1 | S2 | `Cx::at` adds `layer_time - time` to comp time, wrong on any time-stretched layer (`effect.rs:248`) | OPEN; WIP:ae-cx (host returns `ParamsAt.comp_time`) |
-| SDK-2 | S2 | Popups saved as an index: reordering options changes saved projects; `Is::Equals(f64)` compares an index (`wire.rs:549` `Popup`) | OPEN; WIP:ae-choices (Choice by id, Int, hidden) |
-| SDK-3 | S3 | Commands take no arguments or context (`plugin.rs:53` `CommandFn = Fn()`); no events or timers without a panel | OPEN; WIP:ae-invoke |
+| SDK-1 | S2 | `Cx::at` adds `layer_time - time` to comp time, wrong on any time-stretched layer (`effect.rs:248`) | FIXED; C1 kit 307b3bb (log 3) + C1e ec e0c0beed8 (log 25) (run-1129) |
+| SDK-2 | S2 | Popups saved as an index: reordering options changes saved projects; `Is::Equals(f64)` compares an index (`wire.rs:549` `Popup`) | WIP:run/api3-land; P1 + P1e (Choice by id, `a_reordered_choice_keeps_saved_projects`) (run-1129) |
+| SDK-3 | S3 | Commands take no arguments or context (`plugin.rs:53` `CommandFn = Fn()`); no events or timers without a panel | WIP:run/api3-land (kit I1 10e4c90); ec I1e todo; board unit 35, 36 (run-1129) |
 | SDK-4 | S5 | ae-invoke copies `CompId`, `LayerId`, `Ref`, `PropRef`, `KeyRef` byte for byte from `doc.rs` (`invoke.rs:35`) | WIP:ae-invoke; must dedupe at merge (doc.rs is landed) |
 | SDK-5 | S3 | No `cx.cancelled()`; no seed, pixel aspect, working space, shutter, span, comp duration in `RenderCx` | FIXED in the kit (landed 307b3bb; `effect.rs` `Cx::cancelled`, `wire.rs` `RenderCx` fields); EffectCraft half (C1e) open |
 | SDK-6 | S3 | Merging ae-invoke breaks every plugin `.command(.., \|\| ..)` and EC builds until I1e | WIP:ae-invoke (follow-up) |
@@ -94,8 +94,8 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 
 | ID | Sev | Problem | Status |
 |---|---|---|---|
-| ST-1 | S1 | Migration read a corrupt `store.json` as empty and retired the source; catalogue releases imported as file installs, losing archive digest (digest revocations) and origin | EC side FIXED (E3 d76b6109a, 493ab1e2c). Kit `lifecycle/migrate.rs` still uses `bundles()`: OPEN; WIP:store-import 2ea6554, fad16ec |
-| ST-2 | S1 | `Registry::snapshot` maps any read error to `Store::fresh()` (`registry.rs:628-629`): UI shows an empty store, consumers cannot tell corruption from none | OPEN; `try_bundles` only on WIP:store-import |
+| ST-1 | S1 | Migration read a corrupt `store.json` as empty and retired the source; catalogue releases imported as file installs, losing archive digest (digest revocations) and origin | FIXED (kit half); F1 kit 81d94cf merged `wip/store-import` (log 2) (run-1129) |
+| ST-2 | S1 | `Registry::snapshot` maps any read error to `Store::fresh()` (`registry.rs:628-629`): UI shows an empty store, consumers cannot tell corruption from none | PARTIAL: `try_bundles` landed with F1 81d94cf; `Registry::snapshot` still maps errors to `Store::fresh()` (`registry.rs:632`), QW-STORECORRUPT; F1 log 2 (run-1129) |
 | ST-3 | S1 | Unversioned registries: runtime approval skipped compatibility; unversioned callers approved anything; rollback could promote a release no app runs; stale update overwrote newer or reinstalled after uninstall | FIXED on plugins (K2 410b823f, `roll_back` calls `refuse_unrunnable`, `update_from_store`); type-level "app version required" WIP:store-import 4727b33 |
 | ST-4 | S1 | Catalogue cache: serial floor race, cache shared across trust roots, damaged cache meant "no revocations" | FIXED (K2 a12974af; `ext-market/src/lib.rs:56,288-317`) |
 | ST-5 | S1 | Same-serial signed content changes are accepted | OPEN (K2 follow-up) |
@@ -111,7 +111,7 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | ST-15 | S2 | Older binaries ignore newer store files and the new lock; power-loss directory sync only on publish path | OPEN (FOLLOWUPS) |
 | ST-16 | S4 | Manager eagerly fetches package JSON per card on one worker; errors discarded (`ext-manager/src/store.rs:191-198`) | OPEN |
 | ST-17 | S5 | Manager: no per-app active/pending version display; current and active conflated | OPEN (K2 follow-up) |
-| ST-18 | S5 | Manager consent window has no Escape and no initial focus; cards and details have no automation ids | FIXED on `run/BUG-ST-18` (4750c62) for Escape and initial focus; automation ids still OPEN |
+| ST-18 | S5 | Manager consent window has no Escape and no initial focus; cards and details have no automation ids | Escape and initial focus FIXED on `plugins` 5b68e47 (log 15); automation ids OPEN; log 15 (run-1129) |
 | ST-19 | S5 | Manager Turn on in app scope, blank permission reason, uneven cards, filler "Permissions shown before install", tier as coloured text, no catalogue age | FIXED (K2 4f96c34f; `model.rs:398` toggles, `backend.rs:29` summary) |
 | ST-20 | S5 | `Incompatible::Older` says "or later" even for bounded or exact ranges (`compat.rs:23`) | FIXED on `run/BUG-ST-20` (6b22b81) |
 | ST-21 | S5 | Bundle digest still named `Bundle::digest()`; no catalogue dir / cached-revocations reader exposed; no Discover search by exact id | OPEN (FOLLOWUPS) |
@@ -134,25 +134,25 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 
 | ID | Sev | Problem | Status |
 |---|---|---|---|
-| EA-1 | S1 | Export hooks skipped by Lottie, AEP, Blender, template, Collect Files, XML copy, `render.frame`, `render_output`; AEP and Blender bypass the output guard; `saveCopy` skips the save hook | OPEN (only 5 call sites, `plugin_hooks.rs:35`); WIP:correct a45e7197c |
-| EA-2 | S3 | Hooks run with an empty `Host` (`crates/plugin/src/hooks.rs:6-8`) | OPEN; WIP:correct 36d63e68b |
-| EA-3 | S2 | Autosave and `saveCopyAsXml` serialise the project directly; recovered autosave cannot name a missing plugin | OPEN; WIP:correct 932c451cd |
-| EA-4 | S2 | Store poll records an "Update Plug-in Effects" undo step and dirty flag; Ctrl-Z reverts the upgrade (`manage.rs:563`) | OPEN; WIP:correct 078a74d56 (not in wip/integrate) |
+| EA-1 | S1 | Export hooks skipped by Lottie, AEP, Blender, template, Collect Files, XML copy, `render.frame`, `render_output`; AEP and Blender bypass the output guard; `saveCopy` skips the save hook | FIXED; F5a ec f231715b2 (log 6), commit 1b752e429 (run-1129) |
+| EA-2 | S3 | Hooks run with an empty `Host` (`crates/plugin/src/hooks.rs:6-8`) | FIXED; F5a, 0e45f86c1 (read-only hook host); H1e on the break (run-1129) |
+| EA-3 | S2 | Autosave and `saveCopyAsXml` serialise the project directly; recovered autosave cannot name a missing plugin | FIXED; F5a, 4a5e70f32 (one project writer records plugins) (run-1129) |
+| EA-4 | S2 | Store poll records an "Update Plug-in Effects" undo step and dirty flag; Ctrl-Z reverts the upgrade (`manage.rs:563`) | FIXED; F5a, e133b7cd3 (store upgrade without undo or dirty flag) (run-1129) |
 | EA-5 | S4 | GPU decline not remembered: `supports()` ignores `gpu_stopped`/declined (`gpu/src/effects.rs:13-18`), whole frame re-renders on CPU each frame; `gpu_stopped` is a OnceLock; decline shown as a permanent error banner (`effects.rs:594`) | OPEN; WIP:correct e199851c2 (unfinished, unchecked) |
 | EA-6 | S2 | GPU eligibility probed once at default params 256x256; `mark_gpu_planned` sticky | OPEN |
 | EA-7 | S3 | Failed or trapped `Layout` call swallowed by `unwrap_or_default` (`effects.rs:528`), error never reported | OPEN |
-| EA-8 | S3 | Headless `plugin.run` blocks the session thread up to 60 s with no cancel (`panels.rs:73` `run_now`); `wait_for_tasks` busy-polls 2 ms up to 600 s (`manage.rs:1095-1101`) | OPEN (kit `run_blocking` exists; EC not using it) |
+| EA-8 | S3 | Headless `plugin.run` blocks the session thread up to 60 s with no cancel (`panels.rs:73` `run_now`); `wait_for_tasks` busy-polls 2 ms up to 600 s (`manage.rs:1095-1101`) | PARTIAL: `plugin.run` uses `run_blocking` with a deadline (F3bc, log 25); `wait_for_tasks` still polls 2 ms; F3bc e0c0beed8 (run-1129) |
 | EA-9 | S4 | `Plugin::open` runs under the global `Plugins` mutex; `Bound::check` and per-row `plugin_param` take it; a reload stalls UI and workers | OPEN |
 | EA-10 | S3 | `static PLUGINS: OnceLock` (`manage.rs:805`): second `install()` is a silent no-op, tests coupled | OPEN (kit `Lifecycle` has no statics; EC not adopted) |
 | EA-11 | S4 | Plugin command asking for a frame renders it synchronously on the session thread; `frame_job`/`source_job` take no cancel (`gate.rs:343`) | unverified |
-| EA-12 | S3 | `Gesture::admits` checks concurrency only for button presses; one command can leave two undo steps | OPEN (X3 deviation 5 moves it into the closure; EC not adopted) |
-| EA-13 | S2 | `stamp_folders` stops at 256 files in `read_dir` order: cache churn or stale cache (`effects.rs:22` `MAX_STAMPED_FILES`) | OPEN |
-| EA-14 | S2 | Overlay context hard-codes scale 1, offset 0 (`viewer.rs:70,77`): handles drift at reduced preview resolution | OPEN |
+| EA-12 | S3 | `Gesture::admits` checks concurrency only for button presses; one command can leave two undo steps | FIXED; F3bc e0c0beed8 (log 25), `a_command_that_edits_twice_is_one_undo_step` (run-1129) |
+| EA-13 | S2 | `stamp_folders` stops at 256 files in `read_dir` order: cache churn or stale cache (`effects.rs:22` `MAX_STAMPED_FILES`) | FIXED; F5b part 1 ec 1c86892a6 (log 27), `a_data_file_past_the_256th_changes_the_stamp` (run-1129) |
+| EA-14 | S2 | Overlay context hard-codes scale 1, offset 0 (`viewer.rs:70,77`): handles drift at reduced preview resolution | PARTIAL: overlays laid out on preview pixels (U6, e0c0beed8, log 25); tools get no render scale, offset still 0; board decision U6 (run-1129) |
 | EA-15 | S5 | `plugin_refs.rs:30` always writes `digest: None`; "different build, same version" undetectable | OPEN |
 | EA-16 | S3 | `plugin.run` passes `forms=false`, so commands cannot open forms | unverified |
 | EA-17 | S5 | CLI never sets the plugin locale; headless output English | unverified |
-| EA-18 | S3 | EC does not use any kit work after df49f49: lifecycle, forward, wgpu crate, GpuProgram, render context, masks, doc API, choices, invoke, runtime/K1 fixes, K2 store fixes | OPEN; WIP:integrate is only a re-pin (3 files, unchecked) |
-| EA-19 | S3 | When EC re-pins: `MaskPath` and `AudioRequest` struct literals break (`masks()`, `comp` field); must implement `mask_coverage`, `doc_read/doc_edit`, `DocRead::Effect`; `Plugin::call` now needs `'static` reply types | OPEN (M1/D1/U2 follow-ups) |
+| EA-18 | S3 | EC does not use any kit work after df49f49: lifecycle, forward, wgpu crate, GpuProgram, render context, masks, doc API, choices, invoke, runtime/K1 fixes, K2 store fixes | FIXED; F3a bca48cc0e (log 21), int2 e0c0beed8 (pin 35f639e), int3 218920984 (pin c562077) (run-1129) |
+| EA-19 | S3 | When EC re-pins: `MaskPath` and `AudioRequest` struct literals break (`masks()`, `comp` field); must implement `mask_coverage`, `doc_read/doc_edit`, `DocRead::Effect`; `Plugin::call` now needs `'static` reply types | FIXED: masks and `mask_coverage` (M1e, log 26); doc API through S-DOCe (replaces `doc_read/doc_edit`); int3 218920984 (run-1129) |
 | EA-20 | S2 | Render cache keys of dependent layers and comp thumbnail omit the sampled layer's plugin revision; data-file changes not seen by the cache | unverified (issues.md) |
 | EA-21 | S2 | Late plugin start skips parameter migration for instances in a project opened while disabled | unverified (issues.md) |
 | EA-22 | S2 | A batch can change which effect `effects/#1/x` names after the type check ran | unverified (issues.md) |
@@ -192,9 +192,9 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 
 | ID | Sev | Problem | Status |
 |---|---|---|---|
-| RP-1 | S2 | Time Warp: frame = `time * speed * rate` (`timewarp/src/lib.rs:25`), not the integral of speed | OPEN |
-| RP-2 | S2 | Pulse: null, effect and keys as three commands (`pulse/src/analyse.rs:83,85,94`): three undo steps, orphan null on failure; `AudioRequest` has no comp | OPEN |
-| RP-3 | S2 | Glide: `keys.interpolation` runs on the whole selection, clears flags on skipped keys (`glide/src/apply.rs:120`) | OPEN |
+| RP-1 | S2 | Time Warp: frame = `time * speed * rate` (`timewarp/src/lib.rs:25`), not the integral of speed | FIXED; C1e / PINUP in int2 e0c0beed8 (log 25): Time Warp integrates speed, `reads_param_history` (run-1129) |
+| RP-2 | S2 | Pulse: null, effect and keys as three commands (`pulse/src/analyse.rs:83,85,94`): three undo steps, orphan null on failure; `AudioRequest` has no comp | WIP:run/api3-land; DOC-P (pulse) merged by API3-INT, ec ecf3c86e3 (run-1129) |
+| RP-3 | S2 | Glide: `keys.interpolation` runs on the whole selection, clears flags on skipped keys (`glide/src/apply.rs:120`) | WIP:run/api3-land; DOC-P (glide), ec ecf3c86e3 (run-1129) |
 | RP-4 | S4 | Ember: with expressions `param_history()` is None and every frame simulates from 0 (`ember/src/lib.rs:53`) | OPEN (unverified beyond grep) |
 | RP-5 | S2 | Forge 3D: `cache_put` failure ignored but keys returned (`forge-3d/src/lib.rs:24`) | FIXED: F4 07a5a4175 (`a_mesh_the_cache_refused_gives_no_keys`) |
 | RP-6 | S4 | Curves: failed thumbnail upload retried every UI frame (`curves/src/presets.rs:122`); per-instance state never pruned; preset apply is 2 undo steps | PARTIAL: thumbnails sent once, ec 51fde3abc; preset apply as one undo step and per-instance pruning OPEN |
@@ -208,11 +208,11 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 
 | ID | Sev | Problem | Status |
 |---|---|---|---|
-| LA-1 | S1 | Kit by `branch = "kit"` on the old repo URL, lock 53ae3c9 (75 commits behind); store changes since then (K2 compat, cache) absent; a `cargo update` can move it anywhere | OPEN |
-| LA-2 | S3 | At re-pin: `Backend::catalogue` return type changed, `Word::PermissionsBeforeInstall` removed, `StoreBackend::open` needs typed app versions | OPEN (K2 deviation) |
+| LA-1 | S1 | Kit by `branch = "kit"` on the old repo URL, lock 53ae3c9 (75 commits behind); store changes since then (K2 compat, cache) absent; a `cargo update` can move it anywhere | FIXED; LAUNCH-PIN launcher 6166e8a (log 17): pins kit 0b87b0f by rev on the new URL (run-1129) |
+| LA-2 | S3 | At re-pin: `Backend::catalogue` return type changed, `Word::PermissionsBeforeInstall` removed, `StoreBackend::open` needs typed app versions | FIXED; LAUNCH-PIN 6166e8a builds against 0b87b0f (49/49) (run-1129) |
 | LA-3 | S5 | Manager words not routed through launcher i18n; 14 machine translations need review | OPEN (FOLLOWUPS) |
 | LA-4 | S3 | Resets its model when the app list changes but does not poll shared generation; old worker can still mutate the store | unverified |
-| LA-5 | S5 | Duplicate manager runner (job thread, generation) in launcher and EC `plugin_store.rs` | OPEN (D-ARCH F1) |
+| LA-5 | S5 | Duplicate manager runner (job thread, generation) in launcher and EC `plugin_store.rs` | PARTIAL: EffectCraft uses the kit manager `Runner` (U12-EC, int3, log 26); the launcher's copy remains; U12-K 1101ee2 (log 13) (run-1129) |
 
 ## catalogue (craft-plugins)
 
@@ -228,7 +228,7 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 
 | ID | Sev | Problem | Status |
 |---|---|---|---|
-| T-1 | S3 | Five `lifecycle::` tests fail every run: `probe_bundle` writes `plugin.json` without `"api": 2` (`tests/it/lifecycle.rs:99`) | OPEN |
+| T-1 | S3 | Five `lifecycle::` tests fail every run: `probe_bundle` writes `plugin.json` without `"api": 2` (`tests/it/lifecycle.rs:99`) | FIXED; F1 kit 81d94cf (log 2): lifecycle test manifests at api 2, nextest 83/83 (run-1129) |
 | T-2 | S5 | Native-helper tests timing out at 400 ms under load | FIXED (T-flake 7da873c: 30 s load limit, short work only for deadline tests) |
 | T-3 | S5 | Probe copy race (`fs::copy` of relinked `libprobe.dylib` NotFound) | FIXED (T-flake once-guard under file lock) |
 | T-4 | S4 | Each nextest process still does a no-op probe build (10-20 s under load); cold builds made `it` tests fail at ~108 s | OPEN (T-flake, U1 follow-ups) |
@@ -266,12 +266,12 @@ Status: **OPEN** (on `plugins`), **FIXED** (on `plugins`), **WIP:<branch>** (fix
 | TP-5 | S5 | `lib.sh` uses a provided `CLI` with no helper beside it silently | OPEN |
 | TP-6 | S5 | EC `docs/plugin-system.md:37` documents `cargo xtask plugin new`, which xtask does not have | STALE: `xtask plugin new` exists (`effectcraft/xtask/src/plugin/mod.rs:277`); the real problem is two toolchains, WORKFLOWS W6 |
 | TP-9 | S3 | EC CI `kit` job is permanently broken: `pluginkit.yml:174` greps `?branch=kit#` from a lock that now pins `?rev=df49f49`, and checks out the OLD repo (`:179`) | OPEN (WORKFLOWS W3) |
-| TP-10 | S3 | `craft-ext pin` enforces the OLD repo: `KIT_URL` (`craft-extensions/crates/cli/src/pin.rs:6`) and `craft-ext new` (`new.rs:20`, `branch = "kit"`) name `craft-extensions-plugin-beta` | OPEN (WORKFLOWS W4) |
+| TP-10 | S3 | `craft-ext pin` enforces the OLD repo: `KIT_URL` (`craft-extensions/crates/cli/src/pin.rs:6`) and `craft-ext new` (`new.rs:20`, `branch = "kit"`) name `craft-extensions-plugin-beta` | FIXED; F2 kit 5045889 (log 1): `KIT_URL` is `plugins-craft-extensions`, `craft-ext new` writes a compile-time rev (run-1129) |
 | TP-11 | S1 | The catalogue's only package (`film-looks`) has an old `schema = 2` manifest and an all-zero commit, so kit apps likely cannot install it; the re-sign tool lives only on an orphaned branch; the local catalogue clone has no GitHub remote | OPEN (WORKFLOWS W1-W2) |
 | TP-7 | S5 | Packaging: macOS, Flatpak, nfpm, Nix never built; riscv64 helper and shared nightly producer unchecked; `package` CI job runs the test binary, not `bin/effectcraft-cli` | OPEN |
 | TP-8 | S5 | Upstream patch: 199 modified and 32 deleted upstream files (helper-host, Plug-in Library); 1-2 day rejoin per week of upstream | OPEN (purge and smaller patch not started) |
 | TP-9 | S5 | Two parallel 11-28 merges half done and uncommitted (ae-choices, ae-cx into kit); caps2 mid-merge; map and correct have unchecked WIP commits | OPEN |
-| TP-10 | S5 | wasmtime (Apache-2.0 WITH LLVM-exception) and libloading (ISC) licences not checked against house list | OPEN |
+| TP-10 | S5 | wasmtime (Apache-2.0 WITH LLVM-exception) and libloading (ISC) licences not checked against house list | FIXED; F2 kit 5045889 (log 1): `KIT_URL` is `plugins-craft-extensions`, `craft-ext new` writes a compile-time rev (run-1129) |
 
 ### Version drift
 

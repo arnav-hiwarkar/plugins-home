@@ -75,6 +75,12 @@ so; the change goes here with its date.
 
 These owner changes hold for run-1129 and end with it. Everything above still holds where these are silent.
 
+- **ORCH-SYSTEM (owner, ~18:10 on 2026-11-29).** [docs/run-1129/ORCH-SYSTEM.md](docs/run-1129/ORCH-SYSTEM.md) and [CI-GATE-PLAN.md](docs/run-1129/CI-GATE-PLAN.md) govern the rest of the run, and win where the lines below disagree.
+  - **Lifted:** "Not this run: CI", "review passes" and "no standing planners".
+  - **Commits:** code commits no longer carry `[skip ci]`; board and doc commits in the home repo still do.
+  - **Team caps:** at most 14 agent processes on the Mac, 8 coders and 3 cargo builds through cslot. Keep 40 GB of disk and 6 GB of RAM free.
+  - **Machines:** archbox runs at most one verifier, off the critical path.
+
 - **RULES 22.** Up to 3 coders on the Mac and 3 on archbox at once (owner, later on 2026-11-29). Design and
   management agents (one-page designs, the orchestrator) are counted apart from coders. No standing planners.
 - **RULES 22, revised (owner, ~12:00 on 2026-11-29).** archbox is slow: at most one coder there (the Spine, to finish

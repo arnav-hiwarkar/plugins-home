@@ -13,13 +13,13 @@ Owner at ~13:30: at most 4 Mac coders for 3 slots. The landing gets the slots fi
 
 | Lane | Where | Thread id | Now, then |
 |---|---|---|---|
-| API3-INT (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A9167b46f-4389-49e5-8210-070e57425a98` | finish the break, then INTEG: `run/integ` (kit + ec), merge each pushed unit, gate about every hour, bisect a red batch |
-| UI coder (Fable) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A3c5029e7-6e15-448a-9fe7-a0b587c923db` | group 6 ui-egui fix on `run/api3-fix-ui`; then N-DOC2e, N-CATe (after S-ECADAPT) |
-| Kit-2 (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A0128ec6b-5ff5-4c18-9c88-caa3b1b25c2e` | QW-HELPERENV/ENABLE/PINCHECK/STORECORRUPT pushed; P1-PRESETS, P1-ORGANISER, then P1-RIG after I1e |
-| P1 Mac (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Ab362a74d-ae3b-42b2-9c35-c2ae9a4339b5` | P1 work done; now S-ECADAPT (from the Spine's handoff), then I1e, then N-CATe |
+| API3-INT (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A9167b46f-4389-49e5-8210-070e57425a98` | INTEG: batch 1 landed (log 31); batch 2 (ownparams pair, N-DOC2e) gating; batch 3 next (S-ECADAPT+4c, managerfetch, panickind, checktyped, pulseaudio) |
+| UI coder (Fable) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A3c5029e7-6e15-448a-9fe7-a0b587c923db` | N-DOC2e done 9437818b6; S-ECADAPT 4c on `run/ecadapt-4c`; then N-CATe (before REG step 6) |
+| Kit-2 (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A93887a72-130b-47a7-b800-ed7fcde1166c%3Adelegate-task%3A0128ec6b-5ff5-4c18-9c88-caa3b1b25c2e` | QUICK-WINS-3 + PULSEAUDIO done; S-ECADAPT-REG steps 1-3 on `run/ecadapt-reg`, 4-6 after S-ECCONF and N-CATe; P1-RIG after I1e |
+| P1 Mac (Opus) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Ab362a74d-ae3b-42b2-9c35-c2ae9a4339b5` | S-ECADAPT 4b/4d pushed e7fd9ed8e; merges 4c to close it; then I1e + S-ECCONF (+ QW-HELDPANEL); then P1-PALETTE |
 | QW-B (Sonnet) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3A2dff8646-aa49-42a4-bdb1-cddd074b2365` | closed (9 units pushed; QW-RP10 9de0c7cc8 not gated) |
 | Planner (Opus, design) | Mac | `thread:delegated-task:command%3Amcp%3A2433d056-8990-46b3-b6a6-b04a3fdfecfa%3Adelegate-task%3Aec57cd03-c991-4926-bb73-bbe51ab3ffee` | idle; design questions |
-| Spine (Fable) | archbox env `45dda522-94a5-416b-b4d9-3a185100979a` | `mcp:launch:6f5cbc0820e64cb7ca090dcfb1daea0e19e74b1fadc892be646bab189dda35a2` | handing S-ECADAPT to the Mac; then plugin crates and verification on archbox |
+| Spine (Fable) | archbox env `45dda522-94a5-416b-b4d9-3a185100979a` | `mcp:launch:6f5cbc0820e64cb7ca090dcfb1daea0e19e74b1fadc892be646bab189dda35a2` | VERIFY-P (13/13 on a3c02a3b5; second pass on f2c09828e running) |
 | Render | archbox | `mcp:launch:ef4050e2ff61c804ef85eff715288d38f096bf3bbf71fdad4319600fc38f0ff2` | closed: `run/check-crates` 8b0043d4e (gated on the pre-merge tree only; re-gate on the Mac at landing) |
 | A4 | archbox | `mcp:launch:9750f94fd66b5d1af33d497a3785ade272b0e516c0f30ce9965dfde45c4351e7` | closed (QW-CURVESPRUNE 6f0da2d8f pushed) |
 

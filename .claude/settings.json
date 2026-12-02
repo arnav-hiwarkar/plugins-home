@@ -7,8 +7,6 @@
       "Read(~/.ssh/id_*)",
       "Edit(**/.github/workflows/nightly-sign.yml)",
       "Edit(**/.github/workflows/release.yml)",
-      "Write(**/.github/workflows/nightly-sign.yml)",
-      "Write(**/.github/workflows/release.yml)",
       "Bash(git push --force*)",
       "Bash(git push -f *)",
       "Bash(git push upstream*)",

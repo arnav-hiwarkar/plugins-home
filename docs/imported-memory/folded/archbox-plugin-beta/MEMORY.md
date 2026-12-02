@@ -1,0 +1,2 @@
+- [CI/releases last, with permission](ci-releases-last-with-permission.md) — build/fix everything first; ask before CI release builds on forks
+- [Never touch storytold repos](never-touch-storytold.md) — only arnav-hiwarkar forks + Forgejo; storytold push URLs disabled

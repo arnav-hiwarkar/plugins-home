@@ -1,0 +1,12 @@
+- [Workspace layout](workspace-layout.md) — CURRENT: work in ~/Projects/artCraft/plugins (Mac + archbox); old ~/Projects/plugins is history
+- [Never touch storytold](never-touch-storytold.md) — hard rule: only arnav-hiwarkar/* and Forgejo ash/*; upstream fetch-only; --repo on gh
+- [Run-1129 retro](run-1129-retro.md) — the agreed account of the last run and the ranked improvements (Claude Doc link)
+- [Retro lessons as checks](retro-lessons-as-checks.md) — every lesson gets a mechanical check; run specs name what they suspend
+- [Models and effort](models-and-effort.md) — cheap models for easy work, Opus medium coders, Opus high design/review, Sol reviews, explicit model always
+- [Few agents, lead deeply](few-agents-lead-deeply.md) — 2-3 coders, own deep study, foundations first, note side issues
+- [Lead agents do own research](lead-agents-do-own-research.md) — Opus leads must research themselves, not just merge subagent output
+- [Smart testing, close apps](smart-testing-close-apps.md) — cheapest check that can fail the claim; app runs scoped and closed after
+- [Study then owner](study-then-owner.md) — present analyses to the owner before turning them into build work
+- [Zero comments](zero-comments-code-as-proof.md) — no code comments; code and checks are the proof
+- [CI and releases](ci-and-releases.md) — gates on GitHub CI, lean checks on the Mac; releases need the owner
+- [archbox](archbox.md) — 8 cores/7 GB, Forgejo host, catalogue key; sync via push/pull; delegate_task there

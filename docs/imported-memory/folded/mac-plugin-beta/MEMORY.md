@@ -1,0 +1,17 @@
+- [Plugins home](plugins-home.md) — CURRENT: all plugin work in plugins-* repos and ~/Projects/plugins; read RULES.md and STATUS.md there first
+- [Never touch storytold](never-touch-storytold.md) — hard rule: only arnav-hiwarkar/* and Forgejo; disable storytold push URLs; explicit --repo on gh
+- [Plugin beta CI](plugin-beta-ci.md) — big tests/gates run on GitHub CI on the forks (pluginkit: every push), never on the Mac; Mac runs fmt, clippy, filtered tests only
+- [Zero comments, code as proof](zero-comments-code-as-proof.md) — no code comments; deterministic checks; lessons into AGENTS.md
+- [Plugin architecture plan](plugin-architecture-plan.md) — SUPERSEDED by plugins-home; 2026-11-18 suite plan location; 9 extra app repos cloned into plugin-beta with private forks
+- [Plugin zero compromise](plugin-zero-compromise.md) — no deferrals, full capability, functionality over security + disclaimers; no plugin network for now; instructions in repo beta-only/
+- [Platform build program](platform-build-program.md) — SUPERSEDED by plugins-home; approved 2026-11-20; parallel unrelated slices, 1–2 reviewers by risk, phase demos to MVP; state in docs/plugin-platform-design/build/PROGRAM.md
+- [Cheap agents for easy work](cheap-agents-for-easy-work.md) — few subagents; I study deeply myself; foundations on Opus high, then small parallel tasks on smaller models; mass review; big CI on forks
+- [Pluginkit is the current plugin system](pluginkit-current-system.md) — SUPERSEDED by plugins-home; 2026-11-22 simple Craft Plugin Kit in pluginkit/effectcraft, branch pluginkit; supersedes earlier plugin plans
+- [Smart testing, close apps](smart-testing-close-apps.md) — cheapest check that can fail the claim; app runs scoped and closed after; lessons file between agents
+- [Pluginkit two repos](pluginkit-two-repos.md) — SUPERSEDED by plugins-home; EC fork + craft-libs fork (branch pluginkit, GitHub and Forgejo); shared code in craft-libs first, thin app adapters
+- [Plugin system endgame](plugin-system-endgame.md) — later one system for all ArtCraft apps replacing current ones; now finish EffectCraft plugins, then distribution
+- [Study then owner](study-then-owner.md) — present study analyses to the owner before turning them into build work; keep other work going
+- [Plugin UI 2 programme](plugin-ui2-programme.md) — SUPERSEDED by plugins-home; 2026-11-27 plugin UI redesign; stopped with WIP pk branches; resume from PROGRAM-UI2.md Status
+- [Archbox via Forgejo](archbox-via-forgejo.md) — run studies on archbox via delegate_task; sync repos by Forgejo push/clone, not rsync; 8 cores/7 GB, no builds
+- [Kit build paused](kit-build-paused.md) — SUPERSEDED by plugins-home; 2026-11-28 pause; resume from craft-extensions docs/kit/STATUS.md (branch kit)
+- [Kit run 1128](kit-run-1128.md) — SUPERSEDED by plugins-home; 2026-11-28 parallel programme on the Mac; state in pluginkit/run-1128 (units.tsv, preferences.md)

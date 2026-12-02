@@ -1,0 +1,266 @@
+diff --git a/crates/ext-manager/src/ui.rs b/crates/ext-manager/src/ui.rs
+index 06f7d6a..24d993c 100644
+--- a/crates/ext-manager/src/ui.rs
++++ b/crates/ext-manager/src/ui.rs
+@@ -80,11 +80,34 @@ fn fix_word(fix: Fix) -> Word {
+ 
+ fn badge(ui: &mut egui::Ui, theme: &Theme, words: Words, tier: Tier) {
+     let (colour, word) = theme.tier(tier);
+-    egui::Frame::new()
+-        .stroke(egui::Stroke::new(1.0, colour))
+-        .corner_radius(4.0)
+-        .inner_margin(egui::Margin::symmetric(4, 1))
+-        .show(ui, |ui| ui.label(RichText::new(words(word)).small().strong().color(colour)));
++    egui::Frame::new().stroke(egui::Stroke::new(1.0, colour)).corner_radius(4.0).inner_margin(egui::Margin::symmetric(4, 1)).show(ui, |ui| {
++        ui.spacing_mut().item_spacing.x = 3.0;
++        tier_icon(ui, tier, colour);
++        ui.label(RichText::new(words(word)).small().strong().color(colour));
++    });
++}
++
++fn tier_icon(ui: &mut egui::Ui, tier: Tier, colour: Color32) {
++    let side = ui.text_style_height(&egui::TextStyle::Small) * 0.8;
++    let (rect, _) = ui.allocate_exact_size(egui::Vec2::splat(side), egui::Sense::hover());
++    let at = |x: f32, y: f32| rect.left_top() + rect.size() * egui::vec2(x, y);
++    let stroke = egui::Stroke::new(1.5, colour);
++    let painter = ui.painter();
++    match tier {
++        Tier::Official => painter.add(egui::Shape::convex_polygon(vec![at(0.5, 0.0), at(1.0, 0.5), at(0.5, 1.0), at(0.0, 0.5)], colour, egui::Stroke::NONE)),
++        Tier::Verified => painter.add(egui::Shape::line(vec![at(0.0, 0.55), at(0.38, 0.95), at(1.0, 0.1)], stroke)),
++        Tier::Community => painter.circle_stroke(rect.center(), side * 0.5 - 1.0, stroke),
++        Tier::Local => painter.rect_stroke(rect.shrink(1.0), 0.0, stroke, egui::StrokeKind::Inside),
++    };
++}
++
++const CARD_WIDTH: f32 = 240.0;
++
++fn cards_across(tab: Tab, width: f32) -> usize {
++    match tab {
++        Tab::Discover => (1..=8).rev().find(|n| *n as f32 * CARD_WIDTH <= width).unwrap_or(1),
++        Tab::Installed | Tab::Updates | Tab::Problems => 1,
++    }
+ }
+ 
+ fn saved_line(words: Words, age: u64) -> String {
+@@ -186,8 +209,13 @@ fn list(model: &Model, ui: &mut egui::Ui, theme: &Theme, words: Words, actions:
+             };
+             ui.label(RichText::new(words(word)).color(theme.muted));
+         }
+-        for row in rows {
+-            card(model, &row, ui, theme, words, actions);
++        let across = cards_across(model.tab(), ui.available_width());
++        for line in rows.chunks(across) {
++            ui.columns(across, |columns| {
++                for (row, ui) in line.iter().zip(columns) {
++                    card(model, row, ui, theme, words, actions);
++                }
++            });
+         }
+     });
+ }
+@@ -345,7 +373,15 @@ fn held_line(words: Words, held: &Held) -> String {
+ }
+ 
+ fn consent(model: &Model, ctx: &egui::Context, theme: &Theme, words: Words, actions: &mut Vec<Action>) {
+-    let Some(c) = model.consent() else { return };
++    let opened = egui::Id::unique("manager-consent-opened");
++    let Some(c) = model.consent() else {
++        ctx.data_mut(|data| data.remove::<bool>(opened));
++        return;
++    };
++    let first = !ctx.data_mut(|data| std::mem::replace(data.get_temp_mut_or_default::<bool>(opened), true));
++    if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
++        actions.push(Action::Cancel);
++    }
+     let title = words(if c.update { Word::ConsentUpdateTitle } else { Word::ConsentTitle });
+     egui::Window::new(title).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| {
+         ui.strong(format!("{} ({})", c.name, c.app));
+@@ -359,7 +395,11 @@ fn consent(model: &Model, ctx: &egui::Context, theme: &Theme, words: Words, acti
+             ui.colored_label(theme.warn, words(Word::FullAccess));
+         }
+         ui.horizontal(|ui| {
+-            if ui.button(words(Word::Allow)).clicked() {
++            let allow = ui.button(words(Word::Allow));
++            if first {
++                allow.request_focus();
++            }
++            if allow.clicked() {
+                 actions.push(Action::Allow);
+             }
+             if ui.button(words(Word::Cancel)).clicked() {
+diff --git a/crates/ext-manager/tests/ui.rs b/crates/ext-manager/tests/ui.rs
+new file mode 100644
+index 0000000..28defa0
+--- /dev/null
++++ b/crates/ext-manager/tests/ui.rs
+@@ -0,0 +1,170 @@
++use craft_ext_manager::fake::FakeBackend;
++use craft_ext_manager::ui::{Theme, show};
++use craft_ext_manager::*;
++use egui_kittest::Harness;
++use egui_kittest::kittest::Queryable;
++
++struct Manager {
++    model: Model,
++    store: FakeBackend,
++    theme: Theme,
++}
++
++fn card(id: &str, name: &str) -> Card {
++    FakeBackend::card(id, name, "1.0.0")
++}
++
++fn manager(store: FakeBackend) -> Harness<'static, Manager> {
++    let mut manager =
++        Manager { model: Model::new(Scope::App { id: "effectcraft".to_string(), version: "1.0.0".to_string() }), store, theme: Theme::dark() };
++    manager.model.apply_sync(&mut manager.store, Action::Refresh);
++    let mut harness = Harness::builder().with_size(egui::vec2(800.0, 600.0)).build_ui_state(
++        |ui, manager: &mut Manager| {
++            let words = |word: Word| word.english().to_string();
++            for effect in show(&mut manager.model, ui, &manager.theme, &words) {
++                if let Effect::Work(job) = effect {
++                    let outcome = job.execute(&mut manager.store);
++                    manager.model.apply_sync(&mut manager.store, Action::Finished(outcome));
++                }
++            }
++        },
++        manager,
++    );
++    harness.run();
++    harness
++}
++
++fn act(harness: &mut Harness<'static, Manager>, action: Action) {
++    let manager = harness.state_mut();
++    manager.model.apply_sync(&mut manager.store, action);
++    harness.run();
++}
++
++fn click_rightmost(harness: &mut Harness<'static, Manager>, label: &str) {
++    let rightmost = harness.get_all_by_label(label).max_by(|a, b| a.rect().left().total_cmp(&b.rect().left())).unwrap();
++    rightmost.click();
++    harness.run();
++}
++
++fn enabled(harness: &Harness<'static, Manager>) -> Vec<String> {
++    harness.state().store.plugins[0].enabled.iter().map(|enable| enable.app.clone()).collect()
++}
++
++#[test]
++fn installed_details_in_app_scope_offer_turn_on_and_turn_off() {
++    let mut harness = manager(FakeBackend { plugins: vec![FakeBackend::plugin(card("acme.grain", "Film Grain"))], ..FakeBackend::default() });
++    assert_eq!(harness.get_all_by_label("Turn on").count(), 1, "only the list offers it until a plugin is selected");
++    act(&mut harness, Action::Select(Some("acme.grain".to_string())));
++    assert_eq!(harness.get_all_by_label("Turn on").count(), 2, "the details offer it too");
++    click_rightmost(&mut harness, "Turn on");
++    harness.get_by_label("Allow").click();
++    harness.run();
++    assert_eq!(enabled(&harness), ["effectcraft"]);
++    assert_eq!(harness.get_all_by_label("Turn off").count(), 2);
++    assert_eq!(harness.query_all_by_label("Turn on").count(), 0);
++    click_rightmost(&mut harness, "Turn off");
++    assert_eq!(enabled(&harness), Vec::<String>::new());
++}
++
++#[test]
++fn a_permission_without_a_reason_shows_its_built_in_summary() {
++    let permission = |id: &str, reason: &str| Permission { id: id.to_string(), reason: reason.to_string() };
++    let asks = Card { permissions: vec![permission("document.read", ""), permission("clipboard", "Copies the colour")], ..card("acme.grain", "Grain") };
++    let mut harness = manager(FakeBackend { plugins: vec![FakeBackend::plugin(asks)], ..FakeBackend::default() });
++    act(&mut harness, Action::Select(Some("acme.grain".to_string())));
++    harness.get_by_label("document.read: Read the open project: compositions, layers, properties and selection");
++    harness.get_by_label("clipboard: Copies the colour");
++    act(&mut harness, Action::Enable { plugin: "acme.grain".to_string(), app: None });
++    assert_eq!(
++        harness.get_all_by_label("document.read: Read the open project: compositions, layers, properties and selection").count(),
++        2,
++        "the permission sheet shows the same line"
++    );
++    assert_eq!(harness.query_all_by_label_contains("document.read: ").count(), 2);
++}
++
++#[test]
++fn catalogue_cards_without_known_permissions_show_no_filler_line() {
++    let unread = Card { permissions_known: false, ..card("acme.blur", "Blur") };
++    let mut harness = manager(FakeBackend { catalogue: Some(vec![unread, card("acme.grain", "Grain")]), ..FakeBackend::default() });
++    act(&mut harness, Action::SetTab(Tab::Discover));
++    assert_eq!(harness.get_all_by_label("Needs no permissions").count(), 1, "only the card whose permissions were read says so");
++    act(&mut harness, Action::Select(Some("acme.blur".to_string())));
++    assert_eq!(harness.get_all_by_label("Needs no permissions").count(), 1);
++    assert_eq!(harness.query_all_by_label("Permissions").count(), 0, "its details have no empty permissions section");
++}
++
++#[test]
++fn discover_cards_in_one_row_have_equal_widths() {
++    let cards = vec![
++        Card { summary: "Short".to_string(), ..card("acme.a", "A") },
++        Card { summary: "A much longer summary that would widen a card sized to its content alone".to_string(), ..card("acme.b", "Blur and bloom") },
++        Card { summary: String::new(), ..card("acme.c", "C") },
++    ];
++    let mut harness = manager(FakeBackend { catalogue: Some(cards), ..FakeBackend::default() });
++    act(&mut harness, Action::SetTab(Tab::Discover));
++    let name = |label: &str| harness.get_by_label(label).rect();
++    let (a, b, c) = (name("A"), name("Blur and bloom"), name("C"));
++    assert!((a.top() - b.top()).abs() < 1.0 && (b.top() - c.top()).abs() < 1.0, "the three cards share a row: {a:?} {b:?} {c:?}");
++    let (first, second) = (b.left() - a.left(), c.left() - b.left());
++    assert!(first > 100.0, "the cards sit side by side: {a:?} {b:?}");
++    assert!((first - second).abs() <= 1.0, "each card is as wide as the next: {first} and {second}");
++    let buttons: Vec<f32> = harness.get_all_by_label("Install").map(|install| install.rect().left()).collect();
++    assert!((buttons[1] - buttons[0] - first).abs() <= 1.0 && (buttons[2] - buttons[1] - first).abs() <= 1.0, "{buttons:?}");
++}
++
++fn flat(shape: &egui::Shape, out: &mut Vec<egui::Shape>) {
++    match shape {
++        egui::Shape::Vec(shapes) => shapes.iter().for_each(|shape| flat(shape, out)),
++        egui::Shape::Noop => {}
++        other => out.push(other.clone()),
++    }
++}
++
++fn badge_icon(tier: Tier, word: &str) -> Vec<egui::Shape> {
++    let mut harness = manager(FakeBackend { plugins: vec![FakeBackend::plugin(Card { tier, ..card("acme.grain", "Grain") })], ..FakeBackend::default() });
++    let grey = egui::Color32::GRAY;
++    harness.state_mut().theme = Theme { official: grey, verified: grey, community: grey, local: grey, ..Theme::dark() };
++    harness.run();
++    let text = harness.get_by_label(word).rect();
++    let mut shapes = Vec::new();
++    harness.output().shapes.iter().for_each(|clipped| flat(&clipped.shape, &mut shapes));
++    shapes.retain(|shape| {
++        let bounds = shape.visual_bounding_rect();
++        !matches!(shape, egui::Shape::Text(_)) && bounds.right() <= text.left() && bounds.left() >= text.left() - 20.0 && text.expand(2.0).y_range().contains(bounds.center().y)
++    });
++    shapes
++}
++
++#[test]
++fn tier_badges_carry_an_icon_and_text() {
++    let icons = [
++        badge_icon(Tier::Official, "Official"),
++        badge_icon(Tier::Verified, "Verified"),
++        badge_icon(Tier::Community, "Community"),
++        badge_icon(Tier::Local, "Local file"),
++    ];
++    for (at, icon) in icons.iter().enumerate() {
++        assert!(!icon.is_empty(), "tier {at} draws an icon beside its name");
++        for other in &icons[at + 1..] {
++            assert_ne!(icon, other, "with one colour for every tier, each tier still has its own icon");
++        }
++    }
++}
++
++#[test]
++fn consent_window_takes_escape_as_cancel_and_focuses_its_first_button() {
++    let mut harness = manager(FakeBackend { plugins: vec![FakeBackend::plugin(card("acme.grain", "Film Grain"))], ..FakeBackend::default() });
++    act(&mut harness, Action::Enable { plugin: "acme.grain".to_string(), app: None });
++    assert!(harness.get_by_label("Allow").is_focused(), "the sheet opens with the keyboard on its first button");
++    harness.key_press(egui::Key::Tab);
++    harness.run();
++    assert!(harness.get_by_label("Cancel").is_focused(), "the focus is given once, so Tab moves on");
++    harness.key_press(egui::Key::Escape);
++    harness.run();
++    assert!(harness.state().model.consent().is_none(), "Escape closes the sheet");
++    assert_eq!(enabled(&harness), Vec::<String>::new(), "and turns nothing on");
++    assert_eq!(harness.query_all_by_label("Allow").count(), 0);
++    act(&mut harness, Action::Enable { plugin: "acme.grain".to_string(), app: None });
++    assert!(harness.get_by_label("Allow").is_focused(), "a sheet opened again takes the keyboard again");
++}

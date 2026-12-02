@@ -25,7 +25,7 @@ so; the change goes here with its date.
    Upstream is read-only (push URL disabled in every clone). Always pass `--repo` to `gh`.
 6. In every `plugins-*` repo: `main` = upstream's main, updated only by fast-forward from upstream, never committed
    to; `plugins` = our integrated work; `wip/<name>` = unfinished work; `archive/<name>` = old branches, frozen.
-7. Work happens on a branch from `plugins` in its own worktree under `~/Projects/plugins/wt/`. One writer per
+7. Work happens on a branch from `plugins` in its own worktree under `~/Projects/artCraft/plugins/wt/`. One writer per
    branch. Nothing lands on `plugins` unless the merged tree compiles and its targeted tests pass.
 8. Bring upstream in by merging `main` into `plugins` on purpose, not by rebasing. Our plugin code wins conflicts
    in plugin areas; upstream wins elsewhere.

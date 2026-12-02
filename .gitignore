@@ -16,3 +16,11 @@
 /wt/
 /target/
 .DS_Store
+/.claude/settings.local.json
+/.claude/ws.local.env
+/.claude/bin/
+/.claude/.crates.toml
+/.claude/.crates2.json
+/.claude/agent-memory-local/
+CLAUDE.local.md
+/tools/ws/target/

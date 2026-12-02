@@ -1,4 +1,35 @@
-# Status (2026-11-29, run-1129 complete: 39 of 39)
+# Status
+
+## 2026-12-02: after the run-1129 retrospective
+
+The retrospective (https://claude.ai/artifact/Bsou4wLjg68nNzZZvWqaTi) corrects the run's own account below:
+
+- **Heads:** kit `plugins` 68bd8c3, EffectCraft `plugins` fd39adc29, launcher `plugins` 2be53f1; all pin kit 85982bb.
+  Same on Forgejo and GitHub.
+- **CI:** kit (760/760, run 46275252378) and launcher (1089/1089, run 46283804173) green. EffectCraft `plugins` Run
+  gate has never been green (3 failed, 1 cancelled): the cryptomatte GPU pair fails on Linux and Metal; an EXR test
+  races under CPU contention. The board's "integ/6 green on GitHub Tier 2" (home c6e1481) was wrong.
+- **Board:** 39/39 rows, of which 7 landed only partly or by redefinition. **Proven in the app: 0.** No ROADMAP phase
+  exit met.
+- **Security:** confirmed by test: a plugin with only `document.write` can read any file through a File param, and
+  hang the render on a FIFO (S1-S3). Fix is goals step 2.
+- **Catalogue:** serial 3 expires 2026-12-28 05:34:59Z. Owner re-signs by 2026-12-21
+  ([runbook](docs/runbooks/catalogue-resign.md)).
+- **Next:** [docs/goals.md](docs/goals.md) steps 0-3 before any new capability. READY.md's start condition (a green
+  final batch) cannot be met as written; retro P4 replaces it with a bootstrap (cryptomatte fix, EXR fix or
+  quarantine, PROOF-APP step 1) under a waiver that ends at the first green EffectCraft Tier 2.
+
+**Workspace moved** to `~/Projects/artCraft/plugins` on the Mac and archbox
+([ADR 0001](docs/decisions/0001-workspace-layout.md)). Salvaged from the old Mac folder (`~/Projects/plugins`):
+- EffectCraft local branches `wip/reg6-keep` (b41e34100, superseded step 6) and `palette-fix-work` (c6c54baee, its
+  patch is already on `plugins`), both local only, never pushed; keep or delete on the owner's word.
+- Uncommitted U5 work from the old `wt/M2` worktree (kit `ext-manager` UI and a new test, based on 8420bd8):
+  [docs/salvage/run-U5-ext-manager-ui.patch](docs/salvage/run-U5-ext-manager-ui.patch).
+- 118 `run/*` and 21 `wip/*` branches remain on the remotes; audit and delete merged ones only with the owner (RULES 9).
+
+## 2026-11-29: run-1129 handoff (as written at the time)
+
+**Run-1129 complete: 39 of 39 (as claimed).**
 
 Run-1129 board: [docs/RUN-1129.md](docs/RUN-1129.md). This screen is the handoff; the board has every detail.
 

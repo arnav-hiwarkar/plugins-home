@@ -780,7 +780,7 @@ operations) are in [WORKFLOWS.md](WORKFLOWS.md). In short:
 
 - **Lanes and agents.** Two lanes at a time, at most three agents (RULES 22): a kit lane and an EffectCraft lane,
   working on the same capability. From Phase 1's exit, the adoption track (§7a) can take the third lane.
-- **Worktrees.** One worktree per unit under `~/Projects/plugins/wt/`. EffectCraft builds against the kit branch
+- **Worktrees.** One worktree per unit under `~/Projects/artCraft/plugins/wt/`. EffectCraft builds against the kit branch
   with a `--config patch` override until the kit half lands; then `craft-ext pin <sha>` in the same commit
   (RULES 24).
 - **Landing.** A unit lands only when the merged tree compiles, its targeted tests pass, and the proof plugin

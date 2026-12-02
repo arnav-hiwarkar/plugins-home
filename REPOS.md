@@ -44,6 +44,8 @@ Not part of this programme and left alone: the true GitHub forks `effectcraft`, 
 
 ## Machines
 
-- Mac: `~/Projects/plugins` (this workspace). Old workspace `~/Projects/plugin-beta` is history.
-- archbox: `~/Projects/plugins` (same layout, clones from Forgejo). Old workspace `~/projects/plugin-beta` is
+- Mac: `~/Projects/artCraft/plugins` (this workspace, since 2026-12-02). `~/Projects/plugins` (run-1129's worktrees
+  and logs) and `~/Projects/plugin-beta` are history.
+- archbox: `~/Projects/artCraft/plugins` (same layout, clones from Forgejo). `~/Projects/plugins` and
+  `~/projects/plugin-beta` are
   history. The catalogue signing key is only here.

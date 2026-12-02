@@ -38,7 +38,7 @@ Phase 0 and Phase 1.
 Unchanged from RULES 5-10:
 - `main` = upstream, fast-forward only.
 - `plugins` = integrated work; `wip/<name>` = unfinished; `archive/<name>` = frozen.
-- One writer per branch, one worktree per task under `~/Projects/plugins/wt/<repo>-<unit>`, one `target/` per
+- One writer per branch, one worktree per task under `~/Projects/artCraft/plugins/wt/<repo>-<unit>`, one `target/` per
   worktree.
 
 Added:
